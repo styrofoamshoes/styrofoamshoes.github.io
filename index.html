@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Erekle Chkhikvadze · Architecture</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500&family=IBM+Plex+Mono:wght@300;400;500&family=Roboto+Slab:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="scene"></canvas>
+  <div id="markers"></div>
+  <div class="grain"></div>
+
+  <header class="brand">
+    <div class="name">Erekle Chkhikvadze</div>
+    <div class="role">architect · Tbilisi</div>
+  </header>
+
+  <button id="back">←<span class="t">&nbsp; back to map</span></button>
+  <a id="save-pdf" href="assets/thesis/Bundle-Space_Erekle-Chkhikvadze.pdf" download>save pdf</a>
+  <div id="project-label"></div>
+  <div id="soon">This place is still being built.</div>
+
+  <div id="reader">
+    <div class="reader-top">
+      <span id="page-count">cover</span>
+      <button id="close-reader">close ✕</button>
+    </div>
+    <div class="stage">
+      <div id="flipbook"></div>
+    </div>
+    <div class="reader-nav">
+      <button id="prev">←</button>
+      <span class="tip">click a page or use the arrow keys</span>
+      <button id="next">→</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+  <script src="assets/thesis/pages.js"></script>
+  <!-- interactive thesis drawings (from the 3D thesis thread); the page works without it -->
+  <script src="envs/thesis-spreads.iife.js"></script>
+  <!-- project destinations: swap these to change what each project contains -->
+  <!-- 3D destinations (thesis 3D model comes later from its own thread):
+  <script src="envs/thesis-scene.iife.js"></script>
+  <script src="envs/thesis-3d.js"></script>
+  -->
+</body>
+</html>
