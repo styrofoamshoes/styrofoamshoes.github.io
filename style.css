@@ -5,7 +5,6 @@
   --text: #2a2826;
   --muted: #8a847a;
   --red: #be4632;
-  --hand: "Caveat", "Segoe Print", "Bradley Hand", cursive;
   --mono: "IBM Plex Mono", ui-monospace, monospace;
   --serif: "Fraunces", Georgia, serif;
 }
@@ -28,24 +27,6 @@ body.loaded #scene { opacity: 1; }
 .brand .name { font-family: var(--serif); font-weight: 300; font-size: 30px; letter-spacing: -.01em; }
 .brand .role { font-family: var(--mono); font-size: 10.5px; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); margin-top: 6px; }
 
-/* index: a short handwritten list, no box */
-#index { position: fixed; top: 30px; right: 36px; z-index: 10; text-align: right; transition: opacity .6s, transform .6s; }
-.index-head { font-family: var(--hand); font-size: 22px; color: var(--muted); margin-bottom: 4px; }
-#index ol { list-style: none; margin: 0; padding: 0; }
-#index li { display: flex; justify-content: flex-end; gap: 10px; align-items: baseline; padding: 3px 0; cursor: pointer; font-size: 15px; color: var(--text); }
-#index li .y { font-family: var(--hand); font-size: 17px; color: var(--muted); width: 38px; text-align: left; }
-#index li .t { background: linear-gradient(var(--graphite), var(--graphite)) no-repeat 100% 100% / 0 1px; transition: background-size .35s ease; padding-bottom: 1px; }
-#index li:hover .t, #index li.hover .t { background-size: 100% 1px; background-position: 0 100%; }
-#index li.ready .t { color: var(--red); }
-#index li.ready .t { background-image: linear-gradient(var(--red), var(--red)); }
-
-#hint { display: none;
-  position: fixed; left: 34px; bottom: 24px; z-index: 10; font-family: var(--hand); font-size: 19px; color: var(--muted);
-  opacity: 0; transform: translateY(6px); transition: opacity .8s, transform .8s;
-}
-#hint.show { opacity: 1; transform: none; }
-body.in-project #hint, body.in-project #index { opacity: 0; pointer-events: none; }
-
 /* ---------- markers: small paper scraps with a pencil drawing ---------- */
 #markers { position: fixed; inset: 0; z-index: 8; pointer-events: none; transition: opacity .6s; }
 body.in-project #markers { opacity: 0; }
@@ -59,7 +40,6 @@ body.in-project .marker { pointer-events: none; }
   transition: transform .45s cubic-bezier(.2,.8,.2,1), opacity .3s;
 }
 .marker .icon img { width: 100%; height: 100%; display: block; opacity: .82; }
-.marker.ready .icon::after { display: none; content: ""; position: absolute; right: 5px; top: 5px; width: 7px; height: 7px; border-radius: 50%; background: var(--red); opacity: .8; }
 
 .marker .card {
   position: absolute; left: -145px; bottom: 0; width: 290px;
@@ -70,10 +50,9 @@ body.in-project .marker { pointer-events: none; }
   transition: transform .5s cubic-bezier(.2,.8,.2,1), opacity .3s ease;
   pointer-events: none; text-align: left;
 }
-.marker:hover, .marker.hover, .marker.pinned, .marker:focus-visible { z-index: 99999 !important; }
-.marker:hover .card, .marker.hover .card, .marker.pinned .card, .marker:focus-visible .card { transform: scale(1) rotate(calc(var(--tilt) * .25)); opacity: 1; }
-.marker:hover .icon, .marker.hover .icon, .marker.pinned .icon, .marker:focus-visible .icon { transform: scale(1.5) translateY(10px); opacity: 0; }
-.marker.pinned .card { pointer-events: auto; }
+.marker:hover, .marker:focus-visible { z-index: 99999 !important; }
+.marker:hover .card, .marker:focus-visible .card { transform: scale(1) rotate(calc(var(--tilt) * .25)); opacity: 1; }
+.marker:hover .icon, .marker:focus-visible .icon { transform: scale(1.5) translateY(10px); opacity: 0; }
 .marker.below .card { bottom: auto; top: -54px; transform-origin: 50% 0; }
 
 .card .thumb { width: 100%; height: 150px; object-fit: cover; object-position: center 30%; display: block; background: #fff; }
@@ -82,23 +61,6 @@ body.in-project .marker { pointer-events: none; }
 .card .title { font-family: var(--serif); font-size: 25px; line-height: 1.05; }
 .card .blurb { font-family: var(--serif); font-size: 13px; line-height: 1.45; color: #57524b; }
 .card .cta { font-family: var(--mono); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--text); margin-top: 4px; }
-.marker.pinned .cta { display: none; }
-
-/* the two choices, shown once the card is clicked */
-.options { display: none; gap: 10px; padding: 0 16px 16px; }
-.marker.pinned .options { display: flex; }
-.opt {
-  flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
-  padding: 10px 8px; font-family: var(--serif); font-size: 16px; color: var(--text); cursor: pointer;
-  border: 1px solid var(--graphite); border-radius: 2px;
-  transition: background .2s, transform .2s;
-}
-.opt:hover { background: var(--graphite); color: #fbf9f4; }
-.opt small { font-family: var(--mono); font-size: 9px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
-.opt.soon { border-style: dashed; color: var(--muted); cursor: default; }
-.opt.soon:hover { background: none; transform: none; }
-.opt.nudge { animation: nudge .4s; }
-@keyframes nudge { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
 
 /* ---------- project mode UI ---------- */
 #back, #project-label, #soon { position: fixed; z-index: 10; opacity: 0; pointer-events: none; transition: opacity .6s ease .4s, transform .6s ease .4s; }
@@ -109,38 +71,6 @@ body.in-project .marker { pointer-events: none; }
 body.in-project #back, body.in-project #project-label { opacity: 1; pointer-events: auto; transform: none; }
 #soon { left: 50%; top: 50%; transform: translate(-50%, -50%); font-size: 11px; color: var(--graphite); letter-spacing: .12em; text-transform: uppercase; }
 #soon.show { opacity: 1; }
-
-/* ---------- booklet reader ---------- */
-#reader {
-  position: fixed; inset: 0; z-index: 20; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
-  background-color: rgba(238, 234, 226, .88);
-  background-image: linear-gradient(rgba(60,55,50,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(60,55,50,.035) 1px, transparent 1px);
-  background-size: 24px 24px;
-  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
-  opacity: 0; pointer-events: none; transition: opacity .5s ease;
-}
-#reader.show { opacity: 1; pointer-events: auto; }
-.reader-top, .reader-nav { display: flex; align-items: center; justify-content: space-between; width: min(92vw, 1100px); font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--graphite); }
-.reader-nav button { font-size: 20px; padding: 4px 18px; color: var(--graphite); }
-.reader-nav .tip { color: var(--muted); }
-#close-reader { letter-spacing: .12em; color: var(--graphite); text-transform: uppercase; }
-.stage {
-  height: min(78vh, calc(92vw * 595 / 840)); aspect-ratio: 840 / 595;
-  perspective: 2400px; transform: scale(.92); transition: transform .6s cubic-bezier(.2,.8,.2,1);
-}
-#reader.show .stage { transform: none; }
-#flipbook { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform .7s cubic-bezier(.4,.1,.2,1); cursor: pointer; filter: drop-shadow(0 18px 24px rgba(60,50,40,.22)); }
-.leaf { position: absolute; top: 0; left: 50%; width: 50%; height: 100%; transform-origin: left center; transform-style: preserve-3d; transition: transform .7s cubic-bezier(.4,.1,.2,1); }
-.leaf.flipped { transform: rotateY(-180deg); }
-.face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; background: #fbfaf7; overflow: hidden; }
-.face img { width: 100%; height: 100%; object-fit: cover; display: block; user-select: none; }
-.face.front { box-shadow: inset 14px 0 16px -14px rgba(0,0,0,.28); }
-.face.back { transform: rotateY(180deg); box-shadow: inset -14px 0 16px -14px rgba(0,0,0,.28); }
-
-@media (max-width: 800px) {
-  #index { width: auto; left: 16px; right: 16px; top: auto; bottom: 64px; }
-  
-}
 
 /* ---------- reading a booklet on the desk ---------- */
 body.reading .brand, body.reading #project-label { opacity: 0 !important; pointer-events: none; }
@@ -159,19 +89,7 @@ body.reading #save-pdf:hover { opacity: .8; }
 #reading-ui.show button { pointer-events: auto; }
 #reading-ui button:hover { opacity: .8; }
 #reading-ui .prev { left: 24px; } #reading-ui .next { right: 24px; }
-#interactive-frame {
-  position: fixed; inset: 0; width: 100%; height: 100%; border: 0; z-index: 9; background: #f7f5f0;
-  opacity: 0; pointer-events: none; transition: opacity .7s ease;
-}
-#interactive-frame.show.loaded { opacity: 1; pointer-events: auto; }
 body.reading #back { z-index: 30; }
 body.reading #save-pdf { z-index: 30; }
-/* interactive: the text page on the left half */
-#spread-text { position: fixed; left: 0; top: 0; width: 50vw; height: 100vh; z-index: 8; display: flex; align-items: center; justify-content: center; pointer-events: none; }
-#spread-text img {
-  height: min(84vh, calc(46vw * 595 / 420)); aspect-ratio: 420 / 595; object-fit: contain; background: #fff;
-  box-shadow: 0 1px 2px rgba(60,50,40,.12), 0 22px 40px -24px rgba(60,50,40,.45);
-  opacity: 0; transform: translateY(8px); clip-path: inset(0 100% 0 0);
-  transition: opacity .5s ease, transform .6s ease, clip-path 1.1s cubic-bezier(.4,.1,.2,1);
-}
-#spread-text.show img { opacity: 1; transform: none; clip-path: inset(0 0 0 0); }
+/* the starting sheet is drawable: left button = pencil */
+body:not(.in-project) #scene { cursor: crosshair; }
