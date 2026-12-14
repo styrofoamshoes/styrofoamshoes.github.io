@@ -27,60 +27,22 @@ body.loaded #scene { opacity: 1; }
 .brand .name { font-family: var(--serif); font-weight: 300; font-size: 30px; letter-spacing: -.01em; }
 .brand .role { font-family: var(--mono); font-size: 10.5px; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); margin-top: 6px; }
 
-/* ---------- markers: the cross is drawn in 3D; this layer holds the label, the symbol and the notes ---------- */
-#markers { position: fixed; inset: 0; z-index: 8; pointer-events: none; transition: opacity .6s; }
-body.in-project #markers { opacity: 0; }
-body.in-project .marker { pointer-events: none; }
-/* the element sits exactly on the cross; children are offset from it */
-.marker { position: absolute; left: 0; top: 0; width: 0; height: 0; padding: 0; pointer-events: none; text-align: left; }
-.marker > * { pointer-events: auto; }
-.marker .hit { position: absolute; }
+/* ---------- markers ----------
+   The cross, title and notes are drawn in pencil on the paper (3D). This layer only holds their hover/click areas,
+   placed by script on the cross (--r = the cross's size on screen; --nx/--ny/--nw/--nh = the notes' box). */
+#markers { position: fixed; inset: 0; z-index: 8; pointer-events: none; }
+body.in-project .marker { pointer-events: none; visibility: hidden; }
+.marker { position: absolute; left: 0; top: 0; width: 0; height: 0; padding: 0; pointer-events: none; }
+.marker > * { position: absolute; pointer-events: auto; }
+.marker .hit { left: calc(var(--r, 18px) * -1.3); top: calc(var(--r, 18px) * -1.3); width: calc(var(--r, 18px) * 2.6); height: calc(var(--r, 18px) * 2.6); }
 .marker .tag {
-  position: absolute; left: calc(var(--r, 18px) * 1.4); top: calc(var(--r, 18px) * .5); display: flex; flex-direction: column; gap: 3px; white-space: nowrap;
-  font-family: var(--mono); font-size: calc(var(--r, 18px) * .78); font-weight: 500; letter-spacing: .12em; text-transform: uppercase;
-  color: transparent;   /* the title is lettered in pencil on the paper; this only gives the hover area its size */
+  left: calc(var(--r, 18px) * 1.4); top: calc(var(--r, 18px) * .5); display: flex; flex-direction: column; gap: 3px; white-space: nowrap;
+  font-family: var(--mono); font-size: calc(var(--r, 18px) * .78); font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: transparent;
 }
 .marker .tag .y { font-size: .75em; }
-.marker .hit { left: calc(var(--r, 18px) * -1.3); top: calc(var(--r, 18px) * -1.3); width: calc(var(--r, 18px) * 2.6); height: calc(var(--r, 18px) * 2.6); }
-
-/* notes: written onto the paper next to the cross, no box behind them */
-.marker .notes {
-  position: absolute; left: calc(var(--r, 18px) * 1.4); top: calc(var(--r, 18px) * 2.4); width: 250px; display: flex; flex-direction: column; gap: 7px;
-  pointer-events: none;
-}
-.notes .lead { display: block; overflow: visible; margin-left: -4px; }
-.notes .lead path, .notes .sk path { fill: none; stroke: var(--graphite); stroke-width: 1.2; stroke-linecap: round; opacity: .75;
-  stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .3s ease; }
-.notes .lead path.p2, .notes .sk path.p2 { stroke-width: .7; opacity: .4; }
-.notes .sk path { vector-effect: non-scaling-stroke; }
-.notes > :not(.lead) { clip-path: inset(0 100% 0 0); transition: clip-path .2s ease; }
-.notes .kind { font-family: var(--mono); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
-.notes .blurb { font-family: var(--serif); font-size: 13.5px; line-height: 1.45; color: #4a4640; }
-.notes .thumb-wrap { display: block; position: relative; width: 210px; padding: 5px; margin-top: 3px; }
-.notes .sk { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
-.notes .thumb { width: 100%; height: 120px; object-fit: cover; object-position: center 30%; display: block;
-  filter: grayscale(1) contrast(.9); opacity: .6; transition: filter .3s, opacity .3s; }
-.notes .cta { font-family: var(--mono); font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: var(--text); }
-.notes .cta.soon { color: var(--muted); }
-
-/* .on is set from script (hover with a short grace period); leaving fades the notes, then resets them */
+.marker .notes-hit { left: var(--nx, 0); top: var(--ny, 0); width: var(--nw, 0); height: var(--nh, 0); pointer-events: none; }
 .marker.on { z-index: 99999 !important; }
-.marker .notes { opacity: 0; transition: opacity .6s ease; }
-.marker .notes path { transition: stroke-dashoffset 0s .6s; }
-.marker .notes > :not(.lead) { transition: clip-path 0s .6s; }
-.marker .notes .thumb { transition: filter 0s .6s, opacity 0s .6s; }
-.marker.on .notes { opacity: 1; pointer-events: auto; transition: opacity .2s ease; }
-.marker.on .notes path { stroke-dashoffset: 0; transition: stroke-dashoffset .6s cubic-bezier(.5,.1,.3,1) .5s; }
-.marker.on .notes path.p2 { transition-delay: .7s; }
-.marker.on .notes .sk path { transition: stroke-dashoffset .8s cubic-bezier(.5,.1,.3,1) 1.5s; }
-.marker.on .notes .sk path.p2 { transition-delay: 1.75s; }
-.marker.on .notes > :not(.lead) { clip-path: inset(-2px -2px -2px 0); transition: clip-path .7s cubic-bezier(.4,.1,.3,1) calc(.9s + var(--i) * .3s); }
-.marker.on .notes .thumb { opacity: 1; filter: none; transition: opacity .6s ease 1.9s, filter 1.4s ease 2.3s; }
-/* near the right edge the notes go to the left of the cross; near the bottom they go above it */
-.marker.flip .notes { left: auto; right: calc(var(--r, 18px) + 6px); align-items: flex-end; text-align: right; }
-.marker.flip .notes .lead { transform: scaleX(-1); margin: 0 -4px 0 0; }
-.marker.flip .notes > :not(.lead) { clip-path: inset(0 0 0 100%); }
-.marker.up .notes { top: auto; bottom: calc(var(--r, 18px) + 6px); }
+.marker.on .notes-hit { pointer-events: auto; }
 
 /* mouse legend, bottom right */
 #legend { position: fixed; right: 30px; bottom: 26px; z-index: 10; display: flex; gap: 16px; pointer-events: none;
@@ -90,6 +52,11 @@ body.in-project .marker { pointer-events: none; }
 #legend svg path { fill: none; stroke: var(--muted); stroke-width: 1; stroke-linejoin: round; }
 #legend svg path.f { fill: var(--graphite); stroke: none; opacity: .75; }
 body.in-project #legend, body.mobile #legend { opacity: 0; }
+#legend .erase { pointer-events: auto; display: flex; align-items: center; gap: 6px; padding: 0 0 0 14px; margin-left: 2px; border-left: 1px solid #cdc7bc;
+  font: inherit; letter-spacing: inherit; color: var(--muted); cursor: pointer; transition: color .2s; }
+#legend .erase:hover { color: var(--text); }
+#legend .erase:hover svg path { stroke: var(--text); }
+body.in-project #legend .erase, body.mobile #legend .erase { pointer-events: none; }
 
 /* ---------- project mode UI ---------- */
 #back, #project-label, #soon { position: fixed; z-index: 10; opacity: 0; pointer-events: none; transition: opacity .6s ease .4s, transform .6s ease .4s; }
@@ -137,14 +104,5 @@ body.mobile #save-pdf { top: 26px; right: 20px; }
 body.mobile.reading #save-pdf { opacity: .45; }
 body.mobile #reading-ui button { font-size: 34px; padding: 14px 10px; opacity: .3; }
 body.mobile #reading-ui .prev { left: 2px; } body.mobile #reading-ui .next { right: 2px; }
-body.mobile .marker .notes { display: none; }
 #load-note { position: fixed; left: 50%; bottom: 34px; transform: translateX(-50%); z-index: 20; font-family: var(--mono); font-size: 10.5px; letter-spacing: .14em; text-transform: lowercase; color: var(--muted); opacity: 0; transition: opacity .4s; pointer-events: none; white-space: nowrap; }
 #load-note.show { opacity: 1; }
-#legend .erase { pointer-events: auto; display: flex; align-items: center; gap: 6px; padding: 0 0 0 14px; margin-left: 2px; border-left: 1px solid #cdc7bc;
-  font: inherit; letter-spacing: inherit; color: var(--muted); cursor: pointer; transition: color .2s; }
-#legend .erase:hover { color: var(--text); }
-#legend .erase:hover svg path { stroke: var(--text); }
-body.in-project #legend .erase, body.mobile #legend .erase { pointer-events: none; }
-/* the notes are lettered on the paper (3D); this is only their clickable area */
-.marker .notes-hit { position: absolute; left: var(--nx, 0); top: var(--ny, 0); width: var(--nw, 0); height: var(--nh, 0); pointer-events: none; }
-.marker.on .notes-hit { pointer-events: auto; }
