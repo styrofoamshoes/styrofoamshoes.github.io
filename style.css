@@ -34,21 +34,17 @@ body.in-project .marker { pointer-events: none; }
 /* the element sits exactly on the cross; children are offset from it */
 .marker { position: absolute; left: 0; top: 0; width: 0; height: 0; padding: 0; pointer-events: none; text-align: left; }
 .marker > * { pointer-events: auto; }
-.marker .hit { position: absolute; left: -22px; top: -22px; width: 44px; height: 44px; }
-.marker .icon {
-  position: absolute; left: -30px; top: -60px; width: 60px; height: 60px; padding: 2px;
-  transform: translate(var(--ix, 0px), var(--iy, -60px)); transition: opacity .4s;
-}
-.marker .icon img { width: 100%; height: 100%; display: block; }
+.marker .hit { position: absolute; }
 .marker .tag {
-  position: absolute; left: 16px; top: 8px; display: flex; flex-direction: column; gap: 2px; white-space: nowrap;
-  font-family: var(--mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--text);
+  position: absolute; left: calc(var(--r, 18px) + 6px); top: calc(var(--r, 18px) * .45); display: flex; flex-direction: column; gap: 3px; white-space: nowrap;
+  font-family: var(--mono); font-size: 12px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: #232328;
 }
-.marker .tag .y { font-size: 10px; color: var(--muted); }
+.marker .tag .y { font-size: 10.5px; font-weight: 400; color: #6e6960; }
+.marker .hit { left: calc(var(--r, 18px) * -1.3); top: calc(var(--r, 18px) * -1.3); width: calc(var(--r, 18px) * 2.6); height: calc(var(--r, 18px) * 2.6); }
 
 /* notes: written onto the paper next to the cross, no box behind them */
 .marker .notes {
-  position: absolute; left: 16px; top: 46px; width: 250px; display: flex; flex-direction: column; gap: 7px;
+  position: absolute; left: calc(var(--r, 18px) + 6px); top: calc(var(--r, 18px) * .45 + 38px); width: 250px; display: flex; flex-direction: column; gap: 7px;
   pointer-events: none;
 }
 .notes .lead { display: block; overflow: visible; margin-left: -4px; }
@@ -66,20 +62,24 @@ body.in-project .marker { pointer-events: none; }
 .notes .cta { font-family: var(--mono); font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: var(--text); }
 .notes .cta.soon { color: var(--muted); }
 
-.marker:hover, .marker:focus-visible { z-index: 99999 !important; }
-.marker:hover .notes, .marker:focus-visible .notes { pointer-events: auto; }
-.marker:hover .icon, .marker:focus-visible .icon { opacity: .35; }
-.marker:hover .notes path, .marker:focus-visible .notes path { stroke-dashoffset: 0; transition: stroke-dashoffset .6s cubic-bezier(.5,.1,.3,1); }
-.marker:hover .notes path.p2, .marker:focus-visible .notes path.p2 { transition-delay: .2s; }
-.marker:hover .notes .sk path, .marker:focus-visible .notes .sk path { transition: stroke-dashoffset .8s cubic-bezier(.5,.1,.3,1) 1s; }
-.marker:hover .notes .sk path.p2, .marker:focus-visible .notes .sk path.p2 { transition-delay: 1.25s; }
-.marker:hover .notes > :not(.lead), .marker:focus-visible .notes > :not(.lead) { clip-path: inset(-2px -2px -2px 0); transition: clip-path .7s cubic-bezier(.4,.1,.3,1) calc(.45s + var(--i) * .3s); }
-.marker:hover .notes .thumb, .marker:focus-visible .notes .thumb { opacity: 1; filter: none; transition: opacity .6s ease 1.4s, filter 1.4s ease 1.8s; }
+/* .on is set from script (hover with a short grace period); leaving fades the notes, then resets them */
+.marker.on { z-index: 99999 !important; }
+.marker .notes { opacity: 0; transition: opacity .6s ease; }
+.marker .notes path { transition: stroke-dashoffset 0s .6s; }
+.marker .notes > :not(.lead) { transition: clip-path 0s .6s; }
+.marker .notes .thumb { transition: filter 0s .6s, opacity 0s .6s; }
+.marker.on .notes { opacity: 1; pointer-events: auto; transition: opacity .2s ease; }
+.marker.on .notes path { stroke-dashoffset: 0; transition: stroke-dashoffset .6s cubic-bezier(.5,.1,.3,1) .5s; }
+.marker.on .notes path.p2 { transition-delay: .7s; }
+.marker.on .notes .sk path { transition: stroke-dashoffset .8s cubic-bezier(.5,.1,.3,1) 1.5s; }
+.marker.on .notes .sk path.p2 { transition-delay: 1.75s; }
+.marker.on .notes > :not(.lead) { clip-path: inset(-2px -2px -2px 0); transition: clip-path .7s cubic-bezier(.4,.1,.3,1) calc(.9s + var(--i) * .3s); }
+.marker.on .notes .thumb { opacity: 1; filter: none; transition: opacity .6s ease 1.9s, filter 1.4s ease 2.3s; }
 /* near the right edge the notes go to the left of the cross; near the bottom they go above it */
-.marker.flip .tag, .marker.flip .notes { left: auto; right: 16px; align-items: flex-end; text-align: right; }
+.marker.flip .tag, .marker.flip .notes { left: auto; right: calc(var(--r, 18px) + 6px); align-items: flex-end; text-align: right; }
 .marker.flip .notes .lead { transform: scaleX(-1); margin: 0 -4px 0 0; }
 .marker.flip .notes > :not(.lead) { clip-path: inset(0 0 0 100%); }
-.marker.up .notes { top: auto; bottom: 14px; }
+.marker.up .notes { top: auto; bottom: calc(var(--r, 18px) + 6px); }
 
 /* mouse legend, bottom right */
 #legend { position: fixed; right: 30px; bottom: 26px; z-index: 10; display: flex; gap: 16px; pointer-events: none;
@@ -137,3 +137,10 @@ body.mobile.reading #save-pdf { opacity: .45; }
 body.mobile #reading-ui button { font-size: 34px; padding: 14px 10px; opacity: .3; }
 body.mobile #reading-ui .prev { left: 2px; } body.mobile #reading-ui .next { right: 2px; }
 body.mobile .marker .notes { display: none; }
+#load-note { position: fixed; left: 50%; bottom: 34px; transform: translateX(-50%); z-index: 20; font-family: var(--mono); font-size: 10.5px; letter-spacing: .14em; text-transform: lowercase; color: var(--muted); opacity: 0; transition: opacity .4s; pointer-events: none; white-space: nowrap; }
+#load-note.show { opacity: 1; }
+#legend .erase { pointer-events: auto; display: flex; align-items: center; gap: 6px; padding: 0 0 0 14px; margin-left: 2px; border-left: 1px solid #cdc7bc;
+  font: inherit; letter-spacing: inherit; color: var(--muted); cursor: pointer; transition: color .2s; }
+#legend .erase:hover { color: var(--text); }
+#legend .erase:hover svg path { stroke: var(--text); }
+body.in-project #legend .erase, body.mobile #legend .erase { pointer-events: none; }
