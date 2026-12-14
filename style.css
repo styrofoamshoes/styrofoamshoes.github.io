@@ -27,49 +27,68 @@ body.loaded #scene { opacity: 1; }
 .brand .name { font-family: var(--serif); font-weight: 300; font-size: 30px; letter-spacing: -.01em; }
 .brand .role { font-family: var(--mono); font-size: 10.5px; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); margin-top: 6px; }
 
-/* ---------- markers: small paper scraps with a pencil drawing ---------- */
+/* ---------- markers: the cross is drawn in 3D; this layer holds the label, the symbol and the notes ---------- */
 #markers { position: fixed; inset: 0; z-index: 8; pointer-events: none; transition: opacity .6s; }
 body.in-project #markers { opacity: 0; }
 body.in-project .marker { pointer-events: none; }
-.marker { position: absolute; left: 0; top: 0; width: 0; height: 0; padding: 0; pointer-events: auto; }
+/* the element sits exactly on the cross; children are offset from it */
+.marker { position: absolute; left: 0; top: 0; width: 0; height: 0; padding: 0; pointer-events: none; text-align: left; }
+.marker > * { pointer-events: auto; }
+.marker .hit { position: absolute; left: -22px; top: -22px; width: 44px; height: 44px; }
 .marker .icon {
   position: absolute; left: -30px; top: -60px; width: 60px; height: 60px; padding: 2px;
-  background: none; transform: rotate(var(--tilt));
-  transition: transform .45s cubic-bezier(.2,.8,.2,1), opacity .3s;
+  transform: translate(var(--ix, 0px), var(--iy, -60px)); transition: opacity .4s;
 }
-.marker .icon img { width: 100%; height: 100%; display: block; mix-blend-mode: multiply; }
+.marker .icon img { width: 100%; height: 100%; display: block; }
+.marker .tag {
+  position: absolute; left: 16px; top: 8px; display: flex; flex-direction: column; gap: 2px; white-space: nowrap;
+  font-family: var(--mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--text);
+}
+.marker .tag .y { font-size: 10px; color: var(--muted); }
 
-/* hover card: drawn in pencil. The frame sketches itself, then the lines of text are written in. */
-.marker .card {
-  position: absolute; left: -145px; bottom: 0; width: 290px;
-  display: flex; flex-direction: column; padding: 12px;
-  background: rgba(246, 243, 236, .94);
-  transform-origin: 50% 100%; transform: translateY(6px); opacity: 0;
-  transition: transform .4s ease, opacity .25s ease;
-  pointer-events: none; text-align: left;
+/* notes: written onto the paper next to the cross, no box behind them */
+.marker .notes {
+  position: absolute; left: 16px; top: 46px; width: 250px; display: flex; flex-direction: column; gap: 7px;
+  pointer-events: none;
 }
-.card .sk { position: absolute; inset: -3px; width: calc(100% + 6px); height: calc(100% + 6px); overflow: visible; pointer-events: none; }
-.card .sk path { fill: none; stroke: var(--graphite); stroke-width: 1.3; stroke-linecap: round; vector-effect: non-scaling-stroke; opacity: .75;
-  stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .25s ease; }
-.card .sk path.p2 { stroke-width: .8; opacity: .4; }
-.card .thumb-wrap { display: block; position: relative; overflow: hidden; }
-.card .thumb { width: 100%; height: 150px; object-fit: cover; object-position: center 30%; display: block;
-  mix-blend-mode: multiply; filter: grayscale(1) contrast(1.15); opacity: 0; transition: opacity .3s, filter .3s; }
-.card .meta { display: flex; flex-direction: column; gap: 4px; padding: 12px 4px 4px; }
-.card .meta > * { clip-path: inset(0 100% 0 0); transition: clip-path .2s ease; }
-.card .kind { font-family: var(--mono); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
-.card .title { font-family: var(--serif); font-size: 25px; line-height: 1.05; }
-.card .blurb { font-family: var(--serif); font-size: 13px; line-height: 1.45; color: #57524b; }
-.card .cta { font-family: var(--mono); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--text); margin-top: 4px; }
+.notes .lead { display: block; overflow: visible; margin-left: -4px; }
+.notes .lead path, .notes .sk path { fill: none; stroke: var(--graphite); stroke-width: 1.2; stroke-linecap: round; opacity: .75;
+  stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .3s ease; }
+.notes .lead path.p2, .notes .sk path.p2 { stroke-width: .7; opacity: .4; }
+.notes .sk path { vector-effect: non-scaling-stroke; }
+.notes > :not(.lead) { clip-path: inset(0 100% 0 0); transition: clip-path .2s ease; }
+.notes .kind { font-family: var(--mono); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.notes .blurb { font-family: var(--serif); font-size: 13.5px; line-height: 1.45; color: #4a4640; }
+.notes .thumb-wrap { display: block; position: relative; width: 210px; padding: 5px; margin-top: 3px; }
+.notes .sk { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.notes .thumb { width: 100%; height: 120px; object-fit: cover; object-position: center 30%; display: block;
+  filter: grayscale(1) contrast(.9); opacity: .6; transition: filter .3s, opacity .3s; }
+.notes .cta { font-family: var(--mono); font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: var(--text); }
+.notes .cta.soon { color: var(--muted); }
 
 .marker:hover, .marker:focus-visible { z-index: 99999 !important; }
-.marker:hover .card, .marker:focus-visible .card { transform: none; opacity: 1; }
-.marker:hover .icon, .marker:focus-visible .icon { transform: scale(1.3) translateY(8px); opacity: 0; }
-.marker:hover .card .sk path, .marker:focus-visible .card .sk path { stroke-dashoffset: 0; transition: stroke-dashoffset .8s cubic-bezier(.5,.1,.3,1) .05s; }
-.marker:hover .card .sk path.p2, .marker:focus-visible .card .sk path.p2 { transition-delay: .3s; }
-.marker:hover .card .thumb, .marker:focus-visible .card .thumb { opacity: 1; filter: none; transition: opacity .6s ease .5s, filter 1.2s ease 1s; }
-.marker:hover .card .meta > *, .marker:focus-visible .card .meta > * { clip-path: inset(0 0 0 0); transition: clip-path .7s cubic-bezier(.4,.1,.3,1) calc(.55s + var(--i) * .22s); }
-.marker.below .card { bottom: auto; top: -60px; transform-origin: 50% 0; }
+.marker:hover .notes, .marker:focus-visible .notes { pointer-events: auto; }
+.marker:hover .icon, .marker:focus-visible .icon { opacity: .35; }
+.marker:hover .notes path, .marker:focus-visible .notes path { stroke-dashoffset: 0; transition: stroke-dashoffset .6s cubic-bezier(.5,.1,.3,1); }
+.marker:hover .notes path.p2, .marker:focus-visible .notes path.p2 { transition-delay: .2s; }
+.marker:hover .notes .sk path, .marker:focus-visible .notes .sk path { transition: stroke-dashoffset .8s cubic-bezier(.5,.1,.3,1) 1s; }
+.marker:hover .notes .sk path.p2, .marker:focus-visible .notes .sk path.p2 { transition-delay: 1.25s; }
+.marker:hover .notes > :not(.lead), .marker:focus-visible .notes > :not(.lead) { clip-path: inset(-2px -2px -2px 0); transition: clip-path .7s cubic-bezier(.4,.1,.3,1) calc(.45s + var(--i) * .3s); }
+.marker:hover .notes .thumb, .marker:focus-visible .notes .thumb { opacity: 1; filter: none; transition: opacity .6s ease 1.4s, filter 1.4s ease 1.8s; }
+/* near the right edge the notes go to the left of the cross; near the bottom they go above it */
+.marker.flip .tag, .marker.flip .notes { left: auto; right: 16px; align-items: flex-end; text-align: right; }
+.marker.flip .notes .lead { transform: scaleX(-1); margin: 0 -4px 0 0; }
+.marker.flip .notes > :not(.lead) { clip-path: inset(0 0 0 100%); }
+.marker.up .notes { top: auto; bottom: 14px; }
+
+/* mouse legend, bottom right */
+#legend { position: fixed; right: 30px; bottom: 26px; z-index: 10; display: flex; gap: 16px; pointer-events: none;
+  font-family: var(--mono); font-size: 10px; letter-spacing: .14em; text-transform: lowercase; color: var(--muted); transition: opacity .6s; }
+#legend span { display: flex; align-items: center; gap: 6px; }
+#legend i { font-style: normal; }
+#legend svg path { fill: none; stroke: var(--muted); stroke-width: 1; stroke-linejoin: round; }
+#legend svg path.f { fill: var(--graphite); stroke: none; opacity: .75; }
+body.in-project #legend, body.mobile #legend { opacity: 0; }
 
 /* ---------- project mode UI ---------- */
 #back, #project-label, #soon { position: fixed; z-index: 10; opacity: 0; pointer-events: none; transition: opacity .6s ease .4s, transform .6s ease .4s; }
@@ -117,5 +136,4 @@ body.mobile #save-pdf { top: 26px; right: 20px; }
 body.mobile.reading #save-pdf { opacity: .45; }
 body.mobile #reading-ui button { font-size: 34px; padding: 14px 10px; opacity: .3; }
 body.mobile #reading-ui .prev { left: 2px; } body.mobile #reading-ui .next { right: 2px; }
-body.mobile .marker .card { width: 250px; left: -125px; }
-body.mobile .card .thumb { height: 120px; }
+body.mobile .marker .notes { display: none; }
