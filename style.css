@@ -57,7 +57,8 @@ svg.sk { display: block; overflow: visible; }
 body.in-project #name-hit { pointer-events: none; }
 
 /* the guide sketched after the opening */
-#guide { position: fixed; inset: 0; z-index: 12; pointer-events: none; transition: opacity .3s; }
+#guide { position: fixed; inset: 0; z-index: 12; pointer-events: none; transition: opacity .3s; transform-origin: 0 0; }
+#guide .gi { position: absolute; inset: 0; }
 #guide svg { position: absolute; left: 0; top: 0; opacity: .78; }
 
 /* ---------- project mode UI ---------- */
