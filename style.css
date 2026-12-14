@@ -145,3 +145,6 @@ body.mobile .marker .notes { display: none; }
 #legend .erase:hover { color: var(--text); }
 #legend .erase:hover svg path { stroke: var(--text); }
 body.in-project #legend .erase, body.mobile #legend .erase { pointer-events: none; }
+/* the notes are lettered on the paper (3D); this is only their clickable area */
+.marker .notes-hit { position: absolute; left: var(--nx, 0); top: var(--ny, 0); width: var(--nw, 0); height: var(--nh, 0); pointer-events: none; }
+.marker.on .notes-hit { pointer-events: auto; }
