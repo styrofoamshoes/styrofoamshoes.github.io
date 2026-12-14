@@ -24,8 +24,6 @@ body.loaded #scene { opacity: 1; }
 }
 
 .brand { position: fixed; top: 28px; left: 34px; z-index: 10; pointer-events: none; }
-.brand .name { font-family: var(--serif); font-weight: 300; font-size: 30px; letter-spacing: -.01em; }
-.brand .role { font-family: var(--mono); font-size: 10.5px; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); margin-top: 6px; }
 
 /* ---------- markers ----------
    The cross, title and notes are drawn in pencil on the paper (3D). This layer only holds their hover/click areas,
@@ -44,65 +42,68 @@ body.in-project .marker { pointer-events: none; visibility: hidden; }
 .marker.on { z-index: 99999 !important; }
 .marker.on .notes-hit { pointer-events: auto; }
 
-/* mouse legend, bottom right */
-#legend { position: fixed; right: 30px; bottom: 26px; z-index: 10; display: flex; gap: 16px; pointer-events: none;
-  font-family: var(--mono); font-size: 10px; letter-spacing: .14em; text-transform: lowercase; color: var(--muted); transition: opacity .6s; }
-#legend span { display: flex; align-items: center; gap: 6px; }
-#legend i { font-style: normal; }
-#legend svg path { fill: none; stroke: var(--muted); stroke-width: 1; stroke-linejoin: round; }
-#legend svg path.f { fill: var(--graphite); stroke: none; opacity: .75; }
-body.in-project #legend, body.mobile #legend { opacity: 0; }
-#legend .erase { pointer-events: auto; display: flex; align-items: center; gap: 6px; padding: 0 0 0 14px; margin-left: 2px; border-left: 1px solid #cdc7bc;
-  font: inherit; letter-spacing: inherit; color: var(--muted); cursor: pointer; transition: color .2s; }
-#legend .erase:hover { color: var(--text); }
-#legend .erase:hover svg path { stroke: var(--text); }
-body.in-project #legend .erase, body.mobile #legend .erase { pointer-events: none; }
+/* mouse legend, bottom right: sketched icons and words */
+#legend { position: fixed; right: 30px; bottom: 24px; z-index: 10; display: flex; align-items: center; gap: 16px; pointer-events: none; transition: opacity .6s; }
+#legend > * { display: flex; align-items: center; gap: 6px; }
+body.in-project #legend, body.in-cv #legend, body.mobile #legend { opacity: 0; }
+#legend .erase { pointer-events: auto; padding: 0 0 0 14px; margin-left: 2px; border-left: 1px solid #d3cdc2; cursor: var(--cur-point); opacity: .8; transition: opacity .2s; }
+#legend .erase:hover { opacity: 1; }
+body.in-project #legend .erase, body.in-cv #legend .erase, body.mobile #legend .erase { pointer-events: none; }
+svg.sk { display: block; overflow: visible; }
+
+/* the name on the paper is clickable (CV) */
+#name-hit { position: fixed; z-index: 8; padding: 0; cursor: var(--cur-point); outline: none; }
+#back:focus, #name-hit:focus, #legend .erase:focus { outline: none; }
+body.in-project #name-hit { pointer-events: none; }
+
+/* the guide sketched after the opening */
+#guide { position: fixed; inset: 0; z-index: 12; pointer-events: none; transition: opacity .3s; }
+#guide svg { position: absolute; left: 0; top: 0; opacity: .78; }
 
 /* ---------- project mode UI ---------- */
 #back, #project-label, #soon { position: fixed; z-index: 10; opacity: 0; pointer-events: none; transition: opacity .6s ease .4s, transform .6s ease .4s; }
-#back { top: 96px; left: 32px; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; padding: 8px 14px; border: 1.5px solid var(--graphite); border-radius: 2px; color: var(--graphite); background: rgba(248,249,246,.8); box-shadow: 3px 3px 0 rgba(60,55,50,.1); }
-#back:hover { background: #fff; }
-#project-label { left: 32px; bottom: 30px; font-family: var(--serif); font-size: 44px; font-weight: 300; transform: translateY(10px); }
-#project-label span { display: block; font-family: var(--mono); font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--graphite); margin-bottom: 6px; }
-body.in-project #back, body.in-project #project-label { opacity: 1; pointer-events: auto; transform: none; }
-#soon { left: 50%; top: 50%; transform: translate(-50%, -50%); font-size: 11px; color: var(--graphite); letter-spacing: .12em; text-transform: uppercase; }
+#back { top: 30px; left: 30px; display: flex; align-items: center; gap: 8px; padding: 6px 4px; opacity: 0; cursor: var(--cur-point); }
+#back:hover svg { opacity: 1; } #back svg { opacity: .75; }
+#project-label { left: 32px; bottom: 30px; transform: translateY(10px); }
+#project-label .k { margin-bottom: 8px; }
+body.in-project #back, body.in-cv #back, body.in-project #project-label { opacity: 1; pointer-events: auto; transform: none; }
+#soon { left: 50%; top: 50%; transform: translate(-50%, -50%); }
 #soon.show { opacity: 1; }
 
 /* ---------- reading a booklet on the desk ---------- */
 body.reading .brand, body.reading #project-label { opacity: 0 !important; pointer-events: none; }
 body.reading #back .t { display: none; }
-body.reading #back { top: 24px; padding: 6px 4px; font-size: 22px; border: 0; background: none; box-shadow: none; opacity: .55 !important; }
+body.reading #back { top: 24px; opacity: .6 !important; }
 body.reading #back:hover { opacity: 1 !important; }
 #save-pdf {
-  position: fixed; top: 32px; right: 72px; z-index: 10; font-family: var(--mono); font-size: 10px; letter-spacing: .16em;
-  text-transform: uppercase; color: var(--text); text-decoration: none; opacity: 0; pointer-events: none; transition: opacity .6s ease .6s;
+  position: fixed; top: 32px; right: 72px; z-index: 10; text-decoration: none; opacity: 0; pointer-events: none; transition: opacity .6s ease .6s; cursor: var(--cur-point);
 }
-body.reading #save-pdf { opacity: .32; pointer-events: auto; }
+body.reading #save-pdf { opacity: .45; pointer-events: auto; }
 body.reading #save-pdf:hover { opacity: .8; }
 #reading-ui { position: fixed; inset: 0; z-index: 9; pointer-events: none; opacity: 0; transition: opacity .5s; }
 #reading-ui.show { opacity: 1; }
-#reading-ui button { position: absolute; top: 50%; transform: translateY(-50%); font-family: var(--serif); font-size: 40px; font-weight: 300; color: var(--text); opacity: .35; padding: 20px; pointer-events: none; }
+#reading-ui button { position: absolute; top: 50%; transform: translateY(-50%); opacity: .4; padding: 20px; pointer-events: none; }
 #reading-ui.show button { pointer-events: auto; }
 #reading-ui button:hover { opacity: .8; }
 #reading-ui .prev { left: 24px; } #reading-ui .next { right: 24px; }
 body.reading #back { z-index: 30; }
 body.reading #save-pdf { z-index: 30; }
-/* the starting sheet is drawable: left button = pencil */
-body:not(.in-project) #scene { cursor: crosshair; }
+/* sketched cursors (set by script): a pencil on the sheet, other ones inside projects */
+body, #scene, .marker > * { cursor: var(--cur, default); }
+button, a, #reading-ui button { cursor: var(--cur-point, pointer); }
 
 /* ---------- phones ---------- */
 #scene { touch-action: none; }
-.desk-note { display: none; font-family: var(--mono); font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: var(--red); margin-top: 8px; }
+.desk-note { display: none; margin-top: 8px; }
 body.mobile .desk-note { display: block; }
-body.mobile .brand { top: 20px; left: 20px; }
-body.mobile .brand .name { font-size: 24px; }
-body.mobile .brand .role { font-size: 10px; }
-body.mobile #back { top: 104px; left: 20px; }
+body.mobile .brand { top: auto; bottom: 18px; left: 20px; }
+body.mobile.in-project .brand { display: none; }
+body.mobile #back { top: 20px; left: 16px; }
 body.mobile.reading #back { top: 14px; left: 14px; }
-body.mobile #project-label { left: 20px; bottom: 22px; font-size: 30px; }
+body.mobile #project-label { left: 20px; bottom: 22px; }
 body.mobile #save-pdf { top: 26px; right: 20px; }
 body.mobile.reading #save-pdf { opacity: .45; }
-body.mobile #reading-ui button { font-size: 34px; padding: 14px 10px; opacity: .3; }
+body.mobile #reading-ui button { padding: 14px 10px; opacity: .35; }
 body.mobile #reading-ui .prev { left: 2px; } body.mobile #reading-ui .next { right: 2px; }
-#load-note { position: fixed; left: 50%; bottom: 34px; transform: translateX(-50%); z-index: 20; font-family: var(--mono); font-size: 10.5px; letter-spacing: .14em; text-transform: lowercase; color: var(--muted); opacity: 0; transition: opacity .4s; pointer-events: none; white-space: nowrap; }
+#load-note { position: fixed; left: 50%; bottom: 34px; transform: translateX(-50%); z-index: 20; opacity: 0; transition: opacity .4s; pointer-events: none; }
 #load-note.show { opacity: 1; }
