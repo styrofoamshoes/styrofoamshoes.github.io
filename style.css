@@ -88,9 +88,6 @@ body.reading #save-pdf:hover { opacity: .8; }
 #reading-ui .prev { left: 24px; } #reading-ui .next { right: 24px; }
 body.reading #back { z-index: 30; }
 body.reading #save-pdf { z-index: 30; }
-/* sketched cursors (set by script): a pencil on the sheet, other ones inside projects */
-body, #scene, .marker > * { cursor: var(--cur, default); }
-button, a, #reading-ui button { cursor: var(--cur-point, pointer); }
 
 /* ---------- phones ---------- */
 #scene { touch-action: none; }
