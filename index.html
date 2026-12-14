@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500&family=IBM+Plex+Mono:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=1214b">
 </head>
 <body>
   <canvas id="scene"></canvas>
@@ -17,17 +17,23 @@
   <header class="brand">
     <div class="name">Erekle Chkhikvadze</div>
     <div class="role">architect · Tbilisi</div>
+    <div class="desk-note">[better on desktop]</div>
   </header>
 
   <button id="back">←<span class="t">&nbsp; back to map</span></button>
-  <a id="save-pdf" href="assets/thesis/Bundle-Space_Erekle-Chkhikvadze.pdf" download>save pdf</a>
+  <a id="save-pdf" href="projects/bundle-space/Bundle-Space_Erekle-Chkhikvadze.pdf" download>save pdf</a>
   <div id="project-label"></div>
   <div id="soon">This place is still being built.</div>
 
-  <script src="app.js"></script>
-  <!-- thesis pages as data URLs, so WebGL can use them on file:// too -->
-  <script src="assets/thesis/pages.js"></script>
-  <!-- interactive thesis drawings -->
-  <script src="envs/thesis-spreads.iife.js"></script>
+  <!-- projects: one folder each (symbol, picture, PDF, text in project.js) -->
+  <script src="projects/bundle-space/project.js?v=1214b"></script>
+  <script src="projects/project-2/project.js?v=1214b"></script>
+  <script src="projects/project-3/project.js?v=1214b"></script>
+
+  <script src="app.js?v=1214b"></script>
+
+  <!-- Bundle Space: thesis pages (data URLs so WebGL works from disk) and the interactive drawings -->
+  <script src="projects/bundle-space/pages.js?v=1214b"></script>
+  <script src="projects/bundle-space/drawings.js?v=1214b"></script>
 </body>
 </html>

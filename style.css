@@ -33,34 +33,43 @@ body.in-project #markers { opacity: 0; }
 body.in-project .marker { pointer-events: none; }
 .marker { position: absolute; left: 0; top: 0; width: 0; height: 0; padding: 0; pointer-events: auto; }
 .marker .icon {
-  position: absolute; left: -27px; top: -54px; width: 54px; height: 54px; padding: 8px;
-  background: #fbf9f4; border-radius: 2px;
-  transform: rotate(var(--tilt));
-  box-shadow: 0 1px 1px rgba(60,50,40,.12), 0 10px 18px -10px rgba(60,50,40,.45);
+  position: absolute; left: -30px; top: -60px; width: 60px; height: 60px; padding: 2px;
+  background: none; transform: rotate(var(--tilt));
   transition: transform .45s cubic-bezier(.2,.8,.2,1), opacity .3s;
 }
-.marker .icon img { width: 100%; height: 100%; display: block; opacity: .82; }
+.marker .icon img { width: 100%; height: 100%; display: block; mix-blend-mode: multiply; }
 
+/* hover card: drawn in pencil. The frame sketches itself, then the lines of text are written in. */
 .marker .card {
   position: absolute; left: -145px; bottom: 0; width: 290px;
-  display: flex; flex-direction: column; overflow: hidden;
-  background: #fbf9f4; border-radius: 3px;
-  box-shadow: 0 1px 1px rgba(60,50,40,.12), 0 26px 44px -22px rgba(60,50,40,.55);
-  transform-origin: 50% 100%; transform: scale(.18) rotate(var(--tilt)); opacity: 0;
-  transition: transform .5s cubic-bezier(.2,.8,.2,1), opacity .3s ease;
+  display: flex; flex-direction: column; padding: 12px;
+  background: rgba(246, 243, 236, .94);
+  transform-origin: 50% 100%; transform: translateY(6px); opacity: 0;
+  transition: transform .4s ease, opacity .25s ease;
   pointer-events: none; text-align: left;
 }
-.marker:hover, .marker:focus-visible { z-index: 99999 !important; }
-.marker:hover .card, .marker:focus-visible .card { transform: scale(1) rotate(calc(var(--tilt) * .25)); opacity: 1; }
-.marker:hover .icon, .marker:focus-visible .icon { transform: scale(1.5) translateY(10px); opacity: 0; }
-.marker.below .card { bottom: auto; top: -54px; transform-origin: 50% 0; }
-
-.card .thumb { width: 100%; height: 150px; object-fit: cover; object-position: center 30%; display: block; background: #fff; }
-.card .meta { display: flex; flex-direction: column; gap: 4px; padding: 13px 16px 15px; }
+.card .sk { position: absolute; inset: -3px; width: calc(100% + 6px); height: calc(100% + 6px); overflow: visible; pointer-events: none; }
+.card .sk path { fill: none; stroke: var(--graphite); stroke-width: 1.3; stroke-linecap: round; vector-effect: non-scaling-stroke; opacity: .75;
+  stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .25s ease; }
+.card .sk path.p2 { stroke-width: .8; opacity: .4; }
+.card .thumb-wrap { display: block; position: relative; overflow: hidden; }
+.card .thumb { width: 100%; height: 150px; object-fit: cover; object-position: center 30%; display: block;
+  mix-blend-mode: multiply; filter: grayscale(1) contrast(1.15); opacity: 0; transition: opacity .3s, filter .3s; }
+.card .meta { display: flex; flex-direction: column; gap: 4px; padding: 12px 4px 4px; }
+.card .meta > * { clip-path: inset(0 100% 0 0); transition: clip-path .2s ease; }
 .card .kind { font-family: var(--mono); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
 .card .title { font-family: var(--serif); font-size: 25px; line-height: 1.05; }
 .card .blurb { font-family: var(--serif); font-size: 13px; line-height: 1.45; color: #57524b; }
 .card .cta { font-family: var(--mono); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--text); margin-top: 4px; }
+
+.marker:hover, .marker:focus-visible { z-index: 99999 !important; }
+.marker:hover .card, .marker:focus-visible .card { transform: none; opacity: 1; }
+.marker:hover .icon, .marker:focus-visible .icon { transform: scale(1.3) translateY(8px); opacity: 0; }
+.marker:hover .card .sk path, .marker:focus-visible .card .sk path { stroke-dashoffset: 0; transition: stroke-dashoffset .8s cubic-bezier(.5,.1,.3,1) .05s; }
+.marker:hover .card .sk path.p2, .marker:focus-visible .card .sk path.p2 { transition-delay: .3s; }
+.marker:hover .card .thumb, .marker:focus-visible .card .thumb { opacity: 1; filter: none; transition: opacity .6s ease .5s, filter 1.2s ease 1s; }
+.marker:hover .card .meta > *, .marker:focus-visible .card .meta > * { clip-path: inset(0 0 0 0); transition: clip-path .7s cubic-bezier(.4,.1,.3,1) calc(.55s + var(--i) * .22s); }
+.marker.below .card { bottom: auto; top: -60px; transform-origin: 50% 0; }
 
 /* ---------- project mode UI ---------- */
 #back, #project-label, #soon { position: fixed; z-index: 10; opacity: 0; pointer-events: none; transition: opacity .6s ease .4s, transform .6s ease .4s; }
@@ -93,3 +102,20 @@ body.reading #back { z-index: 30; }
 body.reading #save-pdf { z-index: 30; }
 /* the starting sheet is drawable: left button = pencil */
 body:not(.in-project) #scene { cursor: crosshair; }
+
+/* ---------- phones ---------- */
+#scene { touch-action: none; }
+.desk-note { display: none; font-family: var(--mono); font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: var(--red); margin-top: 8px; }
+body.mobile .desk-note { display: block; }
+body.mobile .brand { top: 20px; left: 20px; }
+body.mobile .brand .name { font-size: 24px; }
+body.mobile .brand .role { font-size: 10px; }
+body.mobile #back { top: 104px; left: 20px; }
+body.mobile.reading #back { top: 14px; left: 14px; }
+body.mobile #project-label { left: 20px; bottom: 22px; font-size: 30px; }
+body.mobile #save-pdf { top: 26px; right: 20px; }
+body.mobile.reading #save-pdf { opacity: .45; }
+body.mobile #reading-ui button { font-size: 34px; padding: 14px 10px; opacity: .3; }
+body.mobile #reading-ui .prev { left: 2px; } body.mobile #reading-ui .next { right: 2px; }
+body.mobile .marker .card { width: 250px; left: -125px; }
+body.mobile .card .thumb { height: 120px; }
