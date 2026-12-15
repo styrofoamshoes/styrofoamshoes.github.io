@@ -46,10 +46,12 @@ body.in-project .marker { pointer-events: none; visibility: hidden; }
 /* mouse legend, bottom right: sketched icons and words */
 #legend { position: fixed; right: 30px; bottom: 24px; z-index: 10; display: flex; align-items: center; gap: 16px; pointer-events: none; transition: opacity .6s; }
 #legend > * { display: flex; align-items: center; gap: 6px; }
-body.in-project #legend, body.in-cv #legend, body.mobile #legend { opacity: 0; }
+body.mobile #legend { opacity: 0; }
+#legend > * { transition: opacity .6s; }
+body.in-project #legend > :not(.erase), body.in-cv #legend > :not(.erase) { opacity: 0; }   /* the eraser stays everywhere */
 #legend .erase { pointer-events: auto; padding: 0 0 0 14px; margin-left: 2px; border-left: 1px solid #d3cdc2; opacity: .8; transition: opacity .2s; }
 #legend .erase:hover { opacity: 1; }
-body.in-project #legend .erase, body.in-cv #legend .erase, body.mobile #legend .erase { pointer-events: none; }
+body.mobile #legend .erase { pointer-events: none; }
 svg.sk { display: block; overflow: visible; }
 
 /* the name on the paper is clickable (CV) */
