@@ -108,3 +108,10 @@ body.mobile #reading-ui button { padding: 14px 10px; opacity: .35; }
 body.mobile #reading-ui .prev { left: 2px; } body.mobile #reading-ui .next { right: 2px; }
 #load-note { position: fixed; left: 50%; bottom: 34px; transform: translateX(-50%); z-index: 20; opacity: 0; transition: opacity .4s; pointer-events: none; }
 #load-note.show { opacity: 1; }
+
+/* lettering switch (pencil / my hand), top right; moves down in the reading view, clear of "save pdf" */
+#style-switch { position: fixed; top: 22px; right: 22px; z-index: 40; display: flex; align-items: flex-end; gap: 5px; padding: 6px 4px; background: none; border: 0; }
+#style-switch .sk.off { opacity: .32; transition: opacity .3s; } #style-switch .sk.on { opacity: .85; }
+#style-switch:hover .sk.off { opacity: .6; }
+body.reading #style-switch { top: 66px; }
+body.mobile #style-switch { top: 58px; right: 12px; }
