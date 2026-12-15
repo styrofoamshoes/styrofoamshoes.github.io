@@ -6,7 +6,7 @@
   kind: 'Project type',
   year: 'Year',
   description: 'A short description of the project.',
-  position: [24, 24],
+  position: [22, 14],
   pdf: '',
   ready: false,
 });

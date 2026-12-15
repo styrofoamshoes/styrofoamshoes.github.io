@@ -6,7 +6,7 @@
   kind: 'Bachelor thesis',
   year: '2024',
   description: 'Public buildings as bundles of infrastructure: Sakanela Street library, Tbilisi.',
-  position: [6, -12],               // where the cross sits on the paper (x, depth)
+  position: [6, -8],               // where the cross sits on the paper (x, depth)
   pdf: 'projects/bundle-space/Bundle-Space_Erekle-Chkhikvadze.pdf',
   ready: true,                      // has its own scene (the PDF / Interactive booklets)
 });

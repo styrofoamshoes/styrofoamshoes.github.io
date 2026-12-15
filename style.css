@@ -11,7 +11,7 @@
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; overflow: hidden; background: var(--bg); color: var(--text); }
 body { font-family: var(--serif); -webkit-font-smoothing: antialiased; }
-button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+button { font: inherit; color: inherit; background: none; border: 0; }
 
 #scene { position: fixed; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity 1.4s ease; }
 body.loaded #scene { opacity: 1; }
@@ -47,13 +47,13 @@ body.in-project .marker { pointer-events: none; visibility: hidden; }
 #legend { position: fixed; right: 30px; bottom: 24px; z-index: 10; display: flex; align-items: center; gap: 16px; pointer-events: none; transition: opacity .6s; }
 #legend > * { display: flex; align-items: center; gap: 6px; }
 body.in-project #legend, body.in-cv #legend, body.mobile #legend { opacity: 0; }
-#legend .erase { pointer-events: auto; padding: 0 0 0 14px; margin-left: 2px; border-left: 1px solid #d3cdc2; cursor: var(--cur-point); opacity: .8; transition: opacity .2s; }
+#legend .erase { pointer-events: auto; padding: 0 0 0 14px; margin-left: 2px; border-left: 1px solid #d3cdc2; opacity: .8; transition: opacity .2s; }
 #legend .erase:hover { opacity: 1; }
 body.in-project #legend .erase, body.in-cv #legend .erase, body.mobile #legend .erase { pointer-events: none; }
 svg.sk { display: block; overflow: visible; }
 
 /* the name on the paper is clickable (CV) */
-#name-hit { position: fixed; z-index: 8; padding: 0; cursor: var(--cur-point); outline: none; }
+#name-hit { position: fixed; z-index: 8; padding: 0; outline: none; }
 #back:focus, #name-hit:focus, #legend .erase:focus { outline: none; }
 body.in-project #name-hit { pointer-events: none; }
 
@@ -64,7 +64,7 @@ body.in-project #name-hit { pointer-events: none; }
 
 /* ---------- project mode UI ---------- */
 #back, #project-label, #soon { position: fixed; z-index: 10; opacity: 0; pointer-events: none; transition: opacity .6s ease .4s, transform .6s ease .4s; }
-#back { top: 30px; left: 30px; display: flex; align-items: center; gap: 8px; padding: 6px 4px; opacity: 0; cursor: var(--cur-point); }
+#back { top: 30px; left: 30px; display: flex; align-items: center; gap: 8px; padding: 6px 4px; opacity: 0; }
 #back:hover svg { opacity: 1; } #back svg { opacity: .75; }
 #project-label { left: 32px; bottom: 30px; transform: translateY(10px); }
 #project-label .k { margin-bottom: 8px; }
@@ -78,7 +78,7 @@ body.reading #back .t { display: none; }
 body.reading #back { top: 24px; opacity: .6 !important; }
 body.reading #back:hover { opacity: 1 !important; }
 #save-pdf {
-  position: fixed; top: 32px; right: 72px; z-index: 10; text-decoration: none; opacity: 0; pointer-events: none; transition: opacity .6s ease .6s; cursor: var(--cur-point);
+  position: fixed; top: 32px; right: 72px; z-index: 10; text-decoration: none; opacity: 0; pointer-events: none; transition: opacity .6s ease .6s;
 }
 body.reading #save-pdf { opacity: .45; pointer-events: auto; }
 body.reading #save-pdf:hover { opacity: .8; }
