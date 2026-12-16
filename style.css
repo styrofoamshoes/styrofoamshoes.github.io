@@ -423,3 +423,34 @@ body.calm .deck .gt-draw.in > * { animation: none; }
   .deck .axo-tag { display: none; }
   .deck .axo-list { display: flex; }
 }
+/* ---------- Golden Tooth round 3 (Erekle 16 Dec): no header after the first step, small text, bigger drawings ---------- */
+.deck .gt-draw.in > * { animation: none; }   /* any fade isolates the drawing and shows it white for a moment */
+body.gt-deck #project-label { transition: opacity .3s; }
+body.gt-deck.gt-sub #project-label { opacity: 0; pointer-events: none; }
+body.gt-deck.gt-sub .deck .gt-text { top: 64px; }
+body.gt-deck.gt-sub .deck .gt-draw { top: 40px; bottom: 30px; }
+.deck .gt-text { scrollbar-width: none; width: min(27vw, 460px); }
+.deck .gt-text::-webkit-scrollbar { display: none; }
+.deck .gt-bar, .deck .gt-toc { width: min(27vw, 460px); }
+.deck .gt-draw { left: calc(3vw + min(27vw, 460px) + 2.5vw); right: 2.5vw; }
+.deck .gt-pic img, .deck .gt-pic.wide img { max-height: calc(100vh - 150px); }
+body.gt-sub .deck .gt-pic img, body.gt-sub .deck .gt-pic.wide img, body.gt-sub .deck .gt-pic.plan img { max-height: calc(100vh - 80px); }
+body.gt-sub .deck .axo2 { height: calc(100vh - 76px); }
+.deck .axo-wrap { margin-right: 220px; }
+.deck .axo-tag { transform: translate(18px, -50%); gap: 6px; }
+.deck .level-list .skb, .deck .axo-list .skb, .deck .mass-list .skb, .deck .gt-tabs .skb, .deck .mask-ctl .skb { min-height: 30px; padding: 2px 6px; }
+.deck .gt-key { max-width: 380px; }
+.deck .walk-now { min-height: 34px; gap: 2px; }
+/* the selected tab gets a pencil scribble, not a ruler line */
+.skb.sel { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 8' preserveAspectRatio='none'%3E%3Cpath d='M1 5.2 C 14 3.6, 27 6.4, 41 4.6 S 70 3.2, 84 5.1 S 96 4.4, 99 3.6' fill='none' stroke='%23be4632' stroke-opacity='.55' stroke-width='1.3' stroke-linecap='round'/%3E%3Cpath d='M3 6.1 C 20 5.2, 33 6.9, 52 5.4 S 80 5.9, 97 4.9' fill='none' stroke='%23be4632' stroke-opacity='.3' stroke-width='.9' stroke-linecap='round'/%3E%3C/svg%3E") left calc(100% - 3px) / 100% 7px no-repeat; }
+@media (max-width: 899px) {
+  .deck .gt-text, .deck .gt-bar, .deck .gt-toc { width: auto; }
+  body.gt-deck.gt-sub #project-label { opacity: 1; }
+  .deck .axo-wrap { margin-right: 0; }
+}
+@media (min-width: 900px) {
+  body.gt-deck.sheet-on::after { display: none; }   /* the deck never scrolls: no top fade over the drawings */
+  body.gt-deck.gt-sub .deck .gt-text { top: 84px; }
+  body.gt-deck.gt-sub .deck .gt-draw { top: 28px; bottom: 28px; }
+  body.gt-sub .deck .axo2 { height: calc(100vh - 60px); }
+}
