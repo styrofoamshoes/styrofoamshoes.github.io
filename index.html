@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=1216j">
+<link rel="stylesheet" href="style.css?v=1216k">
 </head>
 <body>
   <canvas id="scene"></canvas>
@@ -40,6 +40,37 @@
 
   <!-- switchboard: every idea from the 16 Dec pitch can be turned off by its number -->
   <script src="features.js?v=1216j"></script>
-  <script src="app.js?v=1216j"></script>
+  <!-- phone lock: on phones the site waits behind "under construction" until the password is typed.
+       Soft gate only (static site, the check runs in the browser). To remove it, delete this block and
+       put back <script src="app.js?v=1216j"></script>. Password: LOCK_PW below. -->
+  <div id="lock" hidden>
+    <div class="lock-box">
+      <p class="lock-title">Mobile version is under construction.</p>
+      <p class="lock-sub">The full site is ready on desktop. Open it on a computer to explore, or enter the password below.</p>
+      <form id="lock-form" autocomplete="off">
+        <input id="lock-pw" type="password" placeholder="password" aria-label="password" autocapitalize="off" autocorrect="off" spellcheck="false">
+        <button type="submit">enter →</button>
+      </form>
+      <p id="lock-err" class="lock-err"></p>
+    </div>
+  </div>
+  <script>
+  (function () {
+    var LOCK_PW = 'chkh';
+    function loadApp() { var s = document.createElement('script'); s.src = 'app.js?v=1216j'; document.body.appendChild(s); }
+    var phone = matchMedia('(pointer: coarse)').matches || innerWidth < 760;
+    var ok = false; try { ok = localStorage.getItem('mobile-unlocked') === '1'; } catch (e) {}
+    if (!phone || ok) { loadApp(); return; }
+    var lock = document.getElementById('lock'), pw = document.getElementById('lock-pw'), err = document.getElementById('lock-err');
+    lock.hidden = false;
+    document.getElementById('lock-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (pw.value.trim().toLowerCase() === LOCK_PW) {
+        try { localStorage.setItem('mobile-unlocked', '1'); } catch (e2) {}
+        pw.blur(); lock.hidden = true; loadApp();
+      } else { err.textContent = 'wrong password'; pw.value = ''; }
+    });
+  })();
+  </script>
 </body>
 </html>
