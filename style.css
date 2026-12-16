@@ -300,3 +300,7 @@ body.mobile.sheet-on #project-label { top: 62px; }
 body.mobile.sheet-on #style-switch { display: none; }
 body.mobile.sheet-on #next-project.show { left: 0; right: 0; bottom: 0; justify-content: flex-end; padding: 18px 14px 10px; background: linear-gradient(rgba(243,240,232,0), var(--paper) 45%); }
 body.mobile .sheet-in { padding-top: 108px; }
+/* 1216b: the full PFS section scrolls sideways on phones */
+body.mobile .pfs-section { overflow-x: auto; -webkit-overflow-scrolling: touch; margin-bottom: 8px; }
+body.mobile .pfs-section img { width: 260%; max-width: none; }
+body.mobile .pfs-scroll { margin-bottom: 40px; }
