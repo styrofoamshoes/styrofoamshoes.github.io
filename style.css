@@ -311,3 +311,60 @@ body.mobile .pfs-scroll { margin-bottom: 40px; }
 .axo-l { transform-origin: 55% 50%; }
 .axo-box { overflow: visible; }
 .walk { scroll-margin-top: 96px; }
+
+/* ---------- Golden Tooth as steps (Erekle 16 Dec): text left, drawing right, step bar under the text ---------- */
+body.gt-deck #sheet { overflow: hidden; }
+.sheet-in.deck { position: absolute; inset: 0; max-width: none; margin: 0; padding: 0; }
+.deck .gt-text { position: absolute; left: 3vw; top: 118px; width: min(33vw, 580px); bottom: 104px; overflow-y: auto; overflow-x: hidden; padding-right: 10px; display: flex; flex-direction: column; gap: 4px; }
+.deck .gt-text .kick { margin-bottom: 4px; }
+.deck .gt-text .hd { margin: 0 0 12px; }
+.deck .gt-text .para { margin: 6px 0 8px; display: flex; flex-direction: column; gap: 5px; }
+.deck .gt-bar { position: absolute; left: 3vw; bottom: 26px; width: min(33vw, 580px); display: flex; align-items: center; gap: 18px; z-index: 2; }
+.deck .gt-tally { min-width: 64px; display: flex; justify-content: center; }
+.deck .gt-tocb { margin-left: auto; opacity: .55; }
+.deck .gt-toc { position: absolute; left: 3vw; bottom: 84px; width: min(33vw, 580px); max-height: calc(100vh - 220px); overflow-y: auto; list-style: none; margin: 0; padding: 12px 10px; background: var(--paper); box-shadow: 0 2px 14px rgba(60,50,40,.16); z-index: 3; display: none; columns: 2; }
+.deck .gt-toc.on { display: block; }
+.deck .gt-toc .skb { min-height: 30px; }
+.deck .gt-draw { position: absolute; left: calc(3vw + min(33vw, 580px) + 3vw); right: 3vw; top: 112px; bottom: 64px; display: flex; align-items: center; justify-content: center; }
+.deck .gt-draw.in > * { animation: gt-in .5s ease both; }
+@keyframes gt-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+body.calm .deck .gt-draw.in > * { animation: none; }
+.deck .gt-pic { margin: 0; display: inline-block; position: relative; cursor: zoom-in; max-width: 100%; }
+.deck .gt-pic img { display: block; width: auto; height: auto; max-width: 100%; max-height: calc(100vh - 180px); }
+.deck .gt-pic.view { cursor: pointer; touch-action: pan-y; }
+.deck .gt-pic.view .colour { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; mix-blend-mode: multiply; pointer-events: none; }
+.deck .gt-tabs { display: flex; flex-wrap: wrap; gap: 2px 8px; margin: 8px 0 4px; }
+.deck .walk-draw { display: flex; flex-direction: column; align-items: center; gap: 14px; width: 100%; height: 100%; justify-content: center; }
+.deck .walk-draw .print { display: inline-block; position: relative; margin: 0; line-height: 0; }
+.deck .walk-draw .section img { max-height: 30vh; max-width: 100%; width: auto; }
+.deck .walk-draw .plan img { max-height: calc(100vh - 190px - 30vh - 14px); max-width: 100%; width: auto; }
+.deck .walk-draw .plan .mask { position: absolute; inset: 0; width: 100%; height: 100%; max-height: none; }
+.deck .floor-band { position: absolute; }
+.deck .walk-now { min-height: 64px; margin: 2px 0 6px; display: flex; flex-direction: column; gap: 3px; }
+.deck .walk-ctl { display: flex; gap: 12px; }
+.deck .level-list { margin: 4px 0 6px; }
+.deck .mask-ctl { margin-top: 4px; }
+.deck .axo-box { height: 100%; max-height: calc(100vh - 180px); aspect-ratio: 1100 / 1508; max-width: 100%; margin: 0 auto; }
+.deck .axo-ctl { justify-content: flex-start; margin-top: 10px; }
+.deck .desk { width: 100%; max-height: 100%; grid-template-columns: repeat(4, 1fr); gap: 16px; align-content: center; }
+.deck .desk .shot img { max-height: 24vh; object-fit: cover; }
+.deck .bk-btns { margin-top: 10px; }
+.deck .bk-cover { box-shadow: 0 2px 10px rgba(60,50,40,.18); cursor: pointer; }
+
+@media (max-width: 899px) {
+  body.gt-deck #sheet { overflow-y: auto; }
+  .sheet-in.deck { position: relative; inset: auto; padding: 108px 18px 120px; }
+  .deck .gt-text, .deck .gt-draw, .deck .gt-bar, .deck .gt-toc { position: static; width: auto; }
+  .deck .gt-text { overflow: visible; padding: 0; }
+  .deck .gt-draw { margin-top: 18px; display: block; }
+  .deck .gt-pic img, .deck .walk-draw .section img, .deck .walk-draw .plan img, .deck .axo-box { max-height: none; width: 100%; }
+  .deck .axo-box { height: auto; }
+  .deck .gt-bar { position: fixed; left: 0; right: 0; bottom: 0; gap: 10px; justify-content: space-between; padding: 14px 12px 12px; background: linear-gradient(rgba(243,240,232,0), var(--paper) 35%); z-index: 12; }
+  .deck .gt-bar .gt-tally { display: none; }
+  .deck .gt-toc { position: fixed; left: 10px; right: 10px; bottom: 70px; columns: 1; z-index: 13; }
+  .deck .desk { grid-template-columns: 1fr 1fr; }
+  body.gt-deck #next-project { display: none; }
+}
+.deck .bk-cover { width: auto; display: flex; }
+.deck .bk-cover img { max-width: 50%; max-height: calc(100vh - 200px); }
+.deck .floor-band { transition: top .45s, left .45s, width .45s; }
