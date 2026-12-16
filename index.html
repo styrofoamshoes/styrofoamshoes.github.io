@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=1216k">
+<link rel="stylesheet" href="style.css?v=1216l">
 </head>
 <body>
   <canvas id="scene"></canvas>
@@ -63,12 +63,13 @@
     if (!phone || ok) { loadApp(); return; }
     var lock = document.getElementById('lock'), pw = document.getElementById('lock-pw'), err = document.getElementById('lock-err');
     lock.hidden = false;
+    var ls = document.createElement('script'); ls.src = 'lock.js?v=1216l'; document.body.appendChild(ls);   // re-letters it in pencil
     document.getElementById('lock-form').addEventListener('submit', function (e) {
       e.preventDefault();
       if (pw.value.trim().toLowerCase() === LOCK_PW) {
         try { localStorage.setItem('mobile-unlocked', '1'); } catch (e2) {}
         pw.blur(); lock.hidden = true; loadApp();
-      } else { err.textContent = 'wrong password'; pw.value = ''; }
+      } else { if (window.lockSay) window.lockSay('wrong password, try again'); else err.textContent = 'wrong password'; pw.value = ''; pw.dispatchEvent(new Event('input')); }
     });
   })();
   </script>
