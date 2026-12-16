@@ -1,0 +1,16 @@
+/* Preserving Free Spaces (Shavi Karkasi studio): what the map and its page show. Edit the text freely. */
+(window.PORTFOLIO_PROJECTS = window.PORTFOLIO_PROJECTS || []).push({
+  id: 'preserving-free-spaces',
+  title: 'Preserving Free Spaces',
+  kind: 'Shavi Karkasi studio',
+  year: '2020',
+  school: 'VA[A]DS',
+  where: 'Tbilisi',
+  credits: 'tutors: Nika Maisuradze, Dato Tsanava',
+  description: 'The skeleton that eats the city, turned into a wall that keeps a piece of it free.',
+  symbol: 'project-2',             // the frame in a frame
+  position: [-14, 4],
+  pdf: '',
+  sheet: true,                      // its page: src/pages/preserving-free-spaces.js
+  ready: true,
+});

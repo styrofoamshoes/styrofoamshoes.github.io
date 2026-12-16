@@ -5,6 +5,9 @@
   title: 'Bundle Space',
   kind: 'Bachelor thesis',
   year: '2024',
+  school: 'VA[A]DS',
+  where: 'Sakanela street, Tbilisi',
+  credits: 'mentor: Jesse Vogler',
   description: 'Public buildings as bundles of infrastructure: Sakanela Street library, Tbilisi.',
   position: [6, -8],               // where the cross sits on the paper (x, depth)
   pdf: 'projects/bundle-space/Bundle-Space_Erekle-Chkhikvadze.pdf',
