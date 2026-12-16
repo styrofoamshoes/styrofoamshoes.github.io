@@ -328,7 +328,7 @@ body.gt-deck #sheet { overflow: hidden; }
 .deck .gt-toc.on { display: block; }
 .deck .gt-toc .skb { min-height: 30px; }
 .deck .gt-draw { position: absolute; left: calc(3vw + min(33vw, 580px) + 3vw); right: 3vw; top: 112px; bottom: 64px; display: flex; align-items: center; justify-content: center; }
-.deck .gt-draw.in > * { animation: gt-in .5s ease both; }
+.deck .gt-draw.in > * { animation: gt-in .5s ease backwards; }
 @keyframes gt-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 body.calm .deck .gt-draw.in > * { animation: none; }
 .deck .gt-pic { margin: 0; display: inline-block; position: relative; cursor: zoom-in; max-width: 100%; }
@@ -370,3 +370,56 @@ body.calm .deck .gt-draw.in > * { animation: none; }
 .deck .bk-cover { width: auto; display: flex; }
 .deck .bk-cover img { max-width: 50%; max-height: calc(100vh - 200px); }
 .deck .floor-band { transition: top .45s, left .45s, width .45s; }
+/* ---------- Golden Tooth round 2 (Erekle 16 Dec): drawings printed on the paper, smaller text ---------- */
+.deck .gt-text .hd { margin: 0 0 8px; }
+.deck .gt-text .para { margin: 4px 0 6px; gap: 3px; }
+.deck .gt-pic.paper { background: none; box-shadow: none; padding: 0; border: 0; line-height: 0; }
+.deck .gt-pic.paper img { mix-blend-mode: multiply; }
+.deck .gt-pic.wide img { max-height: calc(100vh - 200px); }
+.deck .cap-box { min-height: 64px; }
+.deck .red-note { margin-top: 14px; transition: opacity .4s; }
+.deck .red-note.done { opacity: .35; }
+.deck .gt-pic.view .colour { mix-blend-mode: multiply; }
+/* massing grid: 5 small, 3 wide, like the print */
+.deck .mass-grid { display: grid; grid-template-columns: repeat(30, 1fr); gap: 10px 12px; width: 100%; align-content: center; }
+.deck .mass-c { grid-column: span 6; cursor: zoom-in; display: flex; flex-direction: column; gap: 6px; transition: transform .2s; }
+.deck .mass-c.wide { grid-column: span 10; }
+.deck .mass-c img { width: 100%; height: auto; max-height: none; max-width: none; }
+.deck .mass-c.hi .cap { opacity: 1; } .deck .mass-c .cap { opacity: .7; }
+.deck .mass-c .cap { line-height: 1; }
+.deck .mass-list { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+.deck .mass-list li { display: flex; flex-direction: column; gap: 0; }
+/* floor plans */
+.deck .gt-pic.plan { position: relative; cursor: zoom-in; }
+.deck .gt-pic.plan img { max-height: calc(100vh - 190px); }
+.deck .gt-pic.plan .mask { position: absolute; inset: 0; width: 100%; height: 100%; max-height: none; opacity: 0; transition: opacity .3s; mix-blend-mode: multiply; }
+.deck .gt-pic.plan[data-mask="brick"] .mask.brick { opacity: .75; }
+.deck .level-list { list-style: none; margin: 2px 0 4px; padding: 0; }
+.deck .gt-key { position: relative; margin: 8px 0 4px; line-height: 0; max-width: 100%; }
+.deck .gt-key img { width: 100%; mix-blend-mode: multiply; }
+.deck .walk-now { min-height: 44px; }
+/* axo */
+.deck .axo2 { position: relative; display: inline-block; cursor: crosshair; height: calc(100vh - 190px); }
+.deck .axo2 img.base { height: 100%; width: auto; max-height: none; max-width: none; }
+.deck .axo2 .ov { position: absolute; max-width: none; max-height: none; opacity: 0; transition: opacity .25s; pointer-events: none; }
+.deck .axo2 .ov.on { opacity: 1; }
+.deck .axo-list { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.deck .axo-list li { display: flex; align-items: baseline; gap: 10px; }
+@media (max-width: 899px) {
+  .deck .mass-grid { grid-template-columns: 1fr 1fr; }
+  .deck .mass-c, .deck .mass-c.wide { grid-column: span 1; }
+  .deck .mass-c.wide:last-child { grid-column: span 2; }
+  .deck .axo2 { height: auto; width: 100%; }
+  .deck .axo2 img.base { width: 100%; height: auto; }
+  .deck .gt-pic.plan img { max-height: none; width: 100%; }
+}
+.deck .axo-wrap { position: relative; display: inline-block; margin-right: 300px; }
+.deck .axo-tag { position: absolute; left: 100%; width: max-content; transform: translate(28px, -50%); display: flex; align-items: baseline; gap: 10px; white-space: nowrap; }
+.deck .axo-tag .lead { position: absolute; right: 100%; top: 50%; width: 40px; border-top: 1.5px dashed rgba(60,58,54,.35); margin-right: 6px; }
+.deck .axo-tag.sel .lead { border-top-color: rgba(178,58,38,.8); }
+.deck .axo-list { display: none; }
+@media (max-width: 899px) {
+  .deck .axo-wrap { margin-right: 0; display: block; }
+  .deck .axo-tag { display: none; }
+  .deck .axo-list { display: flex; }
+}
