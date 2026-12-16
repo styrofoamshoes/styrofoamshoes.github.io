@@ -178,6 +178,8 @@ body.mobile #legend { right: auto; left: 14px; bottom: 60px; }
 #toc-line.show { opacity: 1; }
 #toc-click { position: fixed; left: 0; top: 0; z-index: 30; pointer-events: none; opacity: 0; transform-origin: 0 0; transition: opacity .25s; }
 #toc-click svg { position: absolute; left: 0; top: 0; }
+#next-note { position: fixed; left: 0; top: 0; z-index: 30; pointer-events: none; opacity: 0; transition: opacity .25s; }
+#next-note svg { position: absolute; left: 0; top: 0; }
 
 /* ---------- the project sheets (Golden Tooth, Preserving Free Spaces) ---------- */
 #sheet { position: fixed; inset: 0; z-index: 9; background: var(--paper); overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch;
