@@ -523,3 +523,35 @@ body.gt-sub .deck .gt-pic.axo2 img.base { height: calc(100vh - 70px); }
   body.gt-deck:not(.gt-sub) .deck .gt-draw { top: 120px; }
   .deck[data-step="section"] .gt-draw { left: 14vw; right: 6vw; }
 }
+/* round 5b */
+.drawin { position: absolute; pointer-events: none; mix-blend-mode: multiply; }
+.deck .axo-hint { position: absolute; left: 25vw; top: 46vh; display: flex; align-items: center; gap: 10px; pointer-events: none; transition: opacity .6s; z-index: 2; }
+.deck .axo-hint.gone { opacity: 0; }
+.deck .keys-sym { position: absolute; left: -112px; bottom: 6%; pointer-events: none; }
+.deck .sk-row.low { margin-top: 2vh; justify-content: center; }
+.deck .sk-row.low .gt-pic { flex: 0 1 62%; }
+.deck[data-step="concept-sketches"] .gt-draw { flex-direction: column; }
+.deck .det-big { position: relative; }
+.deck .det-big img, body.gt-sub .deck .det-big img { max-height: calc(100vh - 330px); max-width: 72%; }
+.deck .det-labs { position: absolute; pointer-events: none; }
+.deck .det-labs .dl { position: absolute; transform: translateY(-12%); white-space: nowrap; }
+.deck .det-labs .dl .ln svg { display: block; }
+@media (min-width: 900px) {
+  .deck[data-step="details"] .gt-text { bottom: 200px; }
+  body.gt-sub .deck[data-step="details"] .gt-draw { bottom: 200px; }
+  .deck .det-strip { position: absolute; left: 3vw; right: 2.5vw; bottom: 74px; height: 116px; display: flex; gap: 1.2vw; align-items: stretch; z-index: 2; }
+}
+.deck .det-th, .deck .det-th.sel { position: relative; flex: 1 1 0; padding: 8px 8px 22px; border: 0; cursor: pointer; background-color: transparent; opacity: .75; transition: opacity .2s; }
+.deck .det-th { background-image: none; }
+.deck .det-th:hover { opacity: 1; }
+.deck .det-th.sel { opacity: 1; }
+.deck .det-th img, body.gt-sub .deck .det-th img { width: 100%; height: 100%; object-fit: contain; }
+.deck .det-th .num { position: absolute; left: 50%; bottom: 2px; transform: translateX(-50%); line-height: 0; }
+@media (max-width: 899px) { .deck .keys-sym, .deck .axo-hint { display: none; } .deck .det-strip { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; } .deck .det-th { flex: 1 1 28%; height: 90px; } .deck .det-big img { max-width: 100%; } }
+.deck .axo-hint { left: 19vw; }
+.deck .det-labs .dl { width: max-content; }
+.deck .det-labs .dl svg { max-width: none !important; width: auto; height: auto; }
+.deck .det-th, .deck .det-th:hover, .deck .det-th.sel { opacity: 1; min-width: 0; }
+.deck .det-th img { mix-blend-mode: multiply; }
+@media (min-width: 900px) { .deck .det-strip { z-index: auto; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); } }
+.deck .det-th { overflow: hidden; }
