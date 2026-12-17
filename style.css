@@ -557,5 +557,6 @@ body.gt-sub .deck .gt-pic.axo2 img.base { height: calc(100vh - 70px); }
 .deck .callout.gone { opacity: 0; }
 .deck .callout.dim { opacity: .3; }
 .deck .callout svg { overflow: visible; }
-.deck .desk img.fadein { animation: gtfade 1s ease both; }
+.deck .wait { opacity: 0; }
+.deck .fadein { animation: gtfade .7s ease both; }
 @keyframes gtfade { from { opacity: 0; } }

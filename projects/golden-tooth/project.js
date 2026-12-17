@@ -3,7 +3,7 @@
   id: 'golden-tooth',
   title: 'Golden Tooth',
   fullTitle: 'Golden Tooth Cultural Landscape',
-  kind: 'Cultural landscape',
+  kind: 'Bachelor project',
   year: '2025',
   school: 'VA[A]DS',
   where: 'Sakanela street, Tbilisi',
