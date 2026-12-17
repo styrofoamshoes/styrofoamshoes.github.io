@@ -525,9 +525,6 @@ body.gt-sub .deck .gt-pic.axo2 img.base { height: calc(100vh - 70px); }
 }
 /* round 5b */
 .drawin { position: absolute; pointer-events: none; mix-blend-mode: multiply; }
-.deck .axo-hint { position: absolute; left: 25vw; top: 46vh; display: flex; align-items: center; gap: 10px; pointer-events: none; transition: opacity .6s; z-index: 2; }
-.deck .axo-hint.gone { opacity: 0; }
-.deck .keys-sym { position: absolute; left: -112px; bottom: 6%; pointer-events: none; }
 .deck .sk-row.low { margin-top: 2vh; justify-content: center; }
 .deck .sk-row.low .gt-pic { flex: 0 1 62%; }
 .deck[data-step="concept-sketches"] .gt-draw { flex-direction: column; }
@@ -547,11 +544,18 @@ body.gt-sub .deck .gt-pic.axo2 img.base { height: calc(100vh - 70px); }
 .deck .det-th.sel { opacity: 1; }
 .deck .det-th img, body.gt-sub .deck .det-th img { width: 100%; height: 100%; object-fit: contain; }
 .deck .det-th .num { position: absolute; left: 50%; bottom: 2px; transform: translateX(-50%); line-height: 0; }
-@media (max-width: 899px) { .deck .keys-sym, .deck .axo-hint { display: none; } .deck .det-strip { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; } .deck .det-th { flex: 1 1 28%; height: 90px; } .deck .det-big img { max-width: 100%; } }
-.deck .axo-hint { left: 19vw; }
+@media (max-width: 899px) { .deck .callout { display: none; } .deck .det-strip { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; } .deck .det-th { flex: 1 1 28%; height: 90px; } .deck .det-big img { max-width: 100%; } }
 .deck .det-labs .dl { width: max-content; }
 .deck .det-labs .dl svg { max-width: none !important; width: auto; height: auto; }
 .deck .det-th, .deck .det-th:hover, .deck .det-th.sel { opacity: 1; min-width: 0; }
 .deck .det-th img { mix-blend-mode: multiply; }
 @media (min-width: 900px) { .deck .det-strip { z-index: auto; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); } }
 .deck .det-th { overflow: hidden; }
+
+/* round 6: red callouts with one smooth arrow; model photos fade in */
+.deck .callout { position: absolute; inset: 0; pointer-events: none; z-index: 2; transition: opacity .6s; }
+.deck .callout.gone { opacity: 0; }
+.deck .callout.dim { opacity: .3; }
+.deck .callout svg { overflow: visible; }
+.deck .desk img.fadein { animation: gtfade 1s ease both; }
+@keyframes gtfade { from { opacity: 0; } }
