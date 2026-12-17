@@ -607,3 +607,26 @@ body.gt-sub .deck .gt-pic.axo2 img.base { height: calc(100vh - 70px); }
 /* round 9: vertical switches, drawings no longer enlarge */
 .deck .gt-tabs.vert { flex-direction: column; align-items: flex-start; flex-wrap: nowrap; gap: 8px; }
 .deck .gt-pic.paper:not(.view):not(.axo2), .deck .gt-pic.plan, .deck .axo-det, .masterplan { cursor: default; }
+
+/* 17 Dec: contents never scroll; Bundle Space gets Golden Tooth's bottom bar */
+.deck .gt-toc { max-height: none; overflow: visible; }
+#reading-ui .bs-bar { position: absolute; left: 3vw; bottom: 12px; width: auto; display: flex; align-items: center; gap: 18px; pointer-events: none; }
+#reading-ui .bs-bar button { position: static; top: auto; transform: none; padding: 4px 2px; opacity: .75; }
+#reading-ui .bs-bar .bs-tocb { margin-left: 22px; opacity: .55; }
+#reading-ui .bs-bar button:hover { opacity: 1; }
+#reading-ui .bs-tally #page-tally { position: static; transform: none; opacity: 1; }
+#reading-ui .bs-toc { position: absolute; left: 3vw; bottom: 64px; display: none; gap: 28px; padding: 14px 16px; background: var(--paper); box-shadow: 0 2px 14px rgba(60,50,40,.16); max-height: calc(100vh - 150px); overflow-y: auto; overflow-x: hidden; pointer-events: auto; }
+#reading-ui.show .bs-toc.on { display: flex; }
+#reading-ui .bs-toc ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+#reading-ui .bs-toc li.hd { margin: 2px 0 6px; }
+#reading-ui .bs-toc button.ch { position: static; transform: none; padding: 3px 2px; opacity: .8; text-align: left; }
+#reading-ui .bs-toc button.ch:hover { opacity: 1; }
+#reading-ui .bs-toc svg { max-width: none; display: block; }
+body.mobile #reading-ui .bs-bar { left: 12px; right: 12px; width: auto; bottom: 12px; }
+/* if anything ever has to scroll: a pencil stroke on the paper, no grey track, no arrows */
+::-webkit-scrollbar { width: 9px; height: 9px; background: transparent; }
+::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: transparent; }
+::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
+::-webkit-scrollbar-thumb { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 100' preserveAspectRatio='none'%3E%3Cpath d='M5 2 C4.2 20 5.8 40 4.8 60 S5.4 88 5.1 98' fill='none' stroke='%233a3733' stroke-opacity='.55' stroke-width='2.2' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M5.6 6 C5 30 6.2 55 5.4 94' fill='none' stroke='%233a3733' stroke-opacity='.25' stroke-width='1.2' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center / 100% 100% no-repeat; border: 0; }
+::-webkit-scrollbar-thumb:horizontal { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'%3E%3Cpath d='M2 5 C20 4.2 40 5.8 60 4.8 S88 5.4 98 5.1' fill='none' stroke='%233a3733' stroke-opacity='.55' stroke-width='2.2' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E"); }
+@supports (-moz-appearance: none) { * { scrollbar-width: thin; scrollbar-color: rgba(58,55,51,.45) transparent; } }
