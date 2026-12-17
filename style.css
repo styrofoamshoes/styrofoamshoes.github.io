@@ -454,6 +454,44 @@ body.gt-sub .deck .axo2 { height: calc(100vh - 76px); }
   body.gt-deck.gt-sub .deck .gt-draw { top: 28px; bottom: 28px; }
   body.gt-sub .deck .axo2 { height: calc(100vh - 60px); }
 }
+/* ---------- Golden Tooth round 4 (Erekle 17 Dec) ---------- */
+/* whatever switches a drawing sits in a pencilled box; the one that is on gets a red, doubled box */
+.deck .gt-tabs { gap: 8px 10px; }
+.deck .gt-tabs .skb, .deck .level-list .skb { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 40' preserveAspectRatio='none'%3E%3Cpath d='M2 3.5 L97.5 2.2 L98.4 37.6 L1.4 38.3 Z' fill='none' stroke='%236d685f' stroke-opacity='.55' stroke-width='1.1' vector-effect='non-scaling-stroke' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat; padding: 3px 12px; min-height: 32px; opacity: .6; }
+.deck .gt-tabs .skb.sel, .deck .level-list .skb.sel { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 40' preserveAspectRatio='none'%3E%3Cpath d='M1.5 3 L98 1.6 L98.8 38.2 L0.9 38.8 Z' fill='none' stroke='%23be4632' stroke-width='2.2' vector-effect='non-scaling-stroke' stroke-linejoin='round'/%3E%3Cpath d='M3 4.8 L96.6 3.4 L97.2 36.4 L2.4 37.3 Z' fill='none' stroke='%23be4632' stroke-opacity='.45' stroke-width='1.1' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center / 100% 100% no-repeat; opacity: 1; }
+.deck .level-list { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.deck .level-list .skb { min-height: 30px; }
+.deck .keys-note { margin-top: 18px; display: flex; flex-direction: column; gap: 6px; }
+.deck .keys-note svg { display: block; }
+/* axo: the box is exactly the drawing, so the material layers sit on their lines */
+.deck .axo2, body.gt-sub .deck .axo2 { height: auto; }
+.deck .axo2 img.base, body.gt-sub .deck .axo2 img.base, body.gt-sub .deck .gt-pic.axo2 img.base { height: calc(100vh - 150px); max-height: none; width: auto; max-width: none; display: block; }
+body.gt-sub .deck .gt-pic.axo2 img.base { height: calc(100vh - 70px); }
+.deck .gt-pic.axo2 img.ov { max-height: none !important; max-width: none !important; }
+/* the section runs wide, under the text column */
+@media (min-width: 900px) {
+  .deck[data-step="section"] .gt-draw { left: 22vw; right: 1.5vw; top: 30vh; bottom: 70px; }
+  .deck[data-step="section"] .gt-pic img, body.gt-sub .deck[data-step="section"] .gt-pic img { width: 100%; max-height: calc(70vh - 80px); object-fit: contain; }
+  .deck[data-step="section"] .gt-pic { width: 100%; }
+}
+/* concept sketches side by side */
+.deck .sk-row { display: flex; gap: 2.5vw; align-items: center; width: 100%; }
+.deck .sk-row .gt-pic { flex: 1 1 0; }
+.deck .sk-row .gt-pic img, body.gt-sub .deck .sk-row .gt-pic img { width: 100%; max-height: none; }
+/* details: one big, the rest in a strip under it; no frames */
+.deck[data-step="details"] .gt-draw { flex-direction: column; justify-content: space-between; gap: 14px; }
+.deck .det-big { flex: 1 1 auto; min-height: 0; display: flex; align-items: center; justify-content: center; width: 100%; }
+.deck .det-big img, body.gt-sub .deck .det-big img { max-height: calc(100vh - 230px); max-width: 100%; }
+.deck .det-strip { display: flex; gap: 14px; width: 100%; justify-content: space-between; align-items: flex-end; }
+.deck .det-th { flex: 1 1 0; padding: 6px; border: 0; cursor: pointer; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 40' preserveAspectRatio='none'%3E%3Cpath d='M2 3.5 L97.5 2.2 L98.4 37.6 L1.4 38.3 Z' fill='none' stroke='%236d685f' stroke-opacity='.55' stroke-width='1.1' vector-effect='non-scaling-stroke' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat; opacity: .6; transition: opacity .2s; }
+.deck .det-th:hover { opacity: .9; }
+.deck .det-th.sel { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 40' preserveAspectRatio='none'%3E%3Cpath d='M1.5 3 L98 1.6 L98.8 38.2 L0.9 38.8 Z' fill='none' stroke='%23be4632' stroke-width='2.2' vector-effect='non-scaling-stroke' stroke-linejoin='round'/%3E%3Cpath d='M3 4.8 L96.6 3.4 L97.2 36.4 L2.4 37.3 Z' fill='none' stroke='%23be4632' stroke-opacity='.45' stroke-width='1.1' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center / 100% 100% no-repeat; opacity: 1; }
+.deck .det-th img, body.gt-sub .deck .det-th img { width: 100%; height: 72px; object-fit: contain; mix-blend-mode: multiply; display: block; max-height: none; }
+@media (max-width: 899px) {
+  .deck .sk-row { flex-direction: column; }
+  .deck .det-strip { flex-wrap: wrap; }
+  .deck .det-th { flex: 1 1 28%; }
+}
 
 /* ---------- phone lock (index.html #lock) ---------- */
 #lock { position: fixed; inset: 0; z-index: 1000; background: var(--bg); display: flex; align-items: center; justify-content: center; padding: 28px; }
@@ -475,3 +513,4 @@ body.gt-sub .deck .axo2 { height: calc(100vh - 76px); }
 #lock-form.sketched button { display: flex; align-items: center; gap: 4px; }
 .lock-ph { position: absolute; left: 0; top: 50%; transform: translateY(-50%); pointer-events: none; }
 .lock-rule { display: block; margin-top: -2px; }
+@media (min-width: 900px) { body.gt-sub .deck[data-step="details"] .gt-draw { bottom: 74px; } }
