@@ -630,3 +630,19 @@ body.mobile #reading-ui .bs-bar { left: 12px; right: 12px; width: auto; bottom: 
 ::-webkit-scrollbar-thumb { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 100' preserveAspectRatio='none'%3E%3Cpath d='M5 2 C4.2 20 5.8 40 4.8 60 S5.4 88 5.1 98' fill='none' stroke='%233a3733' stroke-opacity='.55' stroke-width='2.2' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M5.6 6 C5 30 6.2 55 5.4 94' fill='none' stroke='%233a3733' stroke-opacity='.25' stroke-width='1.2' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center / 100% 100% no-repeat; border: 0; }
 ::-webkit-scrollbar-thumb:horizontal { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'%3E%3Cpath d='M2 5 C20 4.2 40 5.8 60 4.8 S88 5.4 98 5.1' fill='none' stroke='%233a3733' stroke-opacity='.55' stroke-width='2.2' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E"); }
 @supports (-moz-appearance: none) { * { scrollbar-width: thin; scrollbar-color: rgba(58,55,51,.45) transparent; } }
+
+/* ---------- passcode in front of a locked project (site-src/src/project-lock.js) ---------- */
+.plock { position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center; padding: 28px;
+  background: rgba(241, 238, 231, .93); opacity: 0; transition: opacity .3s ease; }
+.plock.on { opacity: 1; }
+.plock-box { width: 100%; max-width: 320px; }
+.plock-title { margin-bottom: 14px; }
+.plock-title svg + svg { margin-top: 2px; }
+.plock-sub { margin-bottom: 30px; }
+.plock-form { display: flex; gap: 10px; align-items: center; position: relative; }
+.plock-form input { flex: 1; min-width: 0; border: 0; background: transparent; font-family: var(--mono); font-size: 16px; color: var(--text); outline: none; padding: 6px 0; }
+.plock-form button { display: flex; align-items: center; gap: 4px; padding: 6px 0 6px 8px; cursor: pointer; }
+.plock-ph { position: absolute; left: 0; top: 50%; transform: translateY(-50%); pointer-events: none; }
+.plock-rule { display: block; margin-top: -2px; }
+.plock-err { min-height: 1.6em; margin-top: 10px; }
+.plock-close { margin-top: 26px; padding: 4px 0; cursor: pointer; }

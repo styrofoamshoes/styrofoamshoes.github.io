@@ -13,4 +13,5 @@
   pdf: '',
   sheet: true,                      // its page: src/pages/preserving-free-spaces.js
   ready: true,
+  locked: true,                     // asks for the passcode before it opens (site-src/src/project-lock.js); delete to open it to everyone
 });
