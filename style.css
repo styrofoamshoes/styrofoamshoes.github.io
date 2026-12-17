@@ -567,7 +567,7 @@ body.gt-sub .deck .gt-pic.axo2 img.base { height: calc(100vh - 70px); }
 .deck .axo-tag.sel svg path { stroke: #1d1b18; }
 .deck .axo-tag.sel .mk svg path { stroke-width: 1.6px; }
 .deck .axo-tag.sel .lead { border-top-style: solid; }
-.deck .axo-dets { position: absolute; left: 3vw; width: 36vw; bottom: 84px; height: 37vh; display: grid; grid-template-columns: 1fr 1fr; gap: 1vw; pointer-events: none; }
+.deck .axo-dets { position: absolute; left: 4.5vw; width: 28.5vw; top: 32vh; bottom: 66px; display: grid; grid-template-rows: 1fr 1fr; grid-template-columns: 1fr; gap: 2.2vh; pointer-events: none; }
 .deck .axo-det { margin: 0; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; min-width: 0; min-height: 0; cursor: zoom-in; }
 .deck .axo-det img { max-width: 100%; max-height: calc(100% - 26px); width: auto; height: auto; mix-blend-mode: multiply; opacity: 0; transition: opacity .35s ease; }
 .deck .axo-det .axo-dcap { opacity: 0; transition: opacity .35s ease; margin-top: 6px; }
