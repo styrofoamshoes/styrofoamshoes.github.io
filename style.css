@@ -603,3 +603,7 @@ body.gt-sub .deck .gt-pic.axo2 img.base { height: calc(100vh - 70px); }
 .deck .mp-sec:hover .mp-go, .deck .mp-sec:focus-visible .mp-go { opacity: 1; }
 .deck .mp-sec:hover > svg path, .deck .mp-sec:focus-visible > svg path { stroke-width: 3.2px; }
 .deck .mp-sec svg { max-width: none !important; }
+
+/* round 9: vertical switches, drawings no longer enlarge */
+.deck .gt-tabs.vert { flex-direction: column; align-items: flex-start; flex-wrap: nowrap; gap: 8px; }
+.deck .gt-pic.paper:not(.view):not(.axo2), .deck .gt-pic.plan, .deck .axo-det, .masterplan { cursor: default; }
