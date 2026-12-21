@@ -696,3 +696,22 @@ body.mobile #reading-ui .bs-bar { left: 12px; right: 12px; width: auto; bottom: 
 .pfs .pfs-play { position: relative; width: 100%; height: calc(100vh - 120px); cursor: crosshair; }
 .pfs .pfs-count { margin-top: 14px; }
 @media (max-width: 899px) { .pfs .pfs-play { height: 70vh; } .pfs .pfs-axo, .pfs .pfs-ring { width: 100%; } .pfs .pfs-row { flex-wrap: wrap; } .pfs .pfs-row .gt-pic { flex: 1 1 45%; } }
+/* PFS round 2 (Erekle 21 Dec): solid skeleton (20% see-through), names in a column right of it, contents in one column */
+.pfs .pfs-axo { aspect-ratio: 900 / 760; width: min(100%, calc((100vh - 170px) * 900 / 760)); margin-top: 30px; }
+.pfs .pfs-axo svg.solid .fc { pointer-events: fill; }
+.pfs .pfs-axo .bx { transition: opacity .25s; }
+.pfs .pfs-axo[data-hi] .bx { opacity: .18; }
+.pfs .pfs-axo[data-hi="column"] .bx.column, .pfs .pfs-axo[data-hi="beam"] .bx.beam, .pfs .pfs-axo[data-hi="slab"] .bx.slab, .pfs .pfs-axo[data-hi="stair"] .bx.stair { opacity: 1; }
+.pfs .pfs-lead { position: absolute; height: 0; border-top: 1px dashed rgba(70,66,60,.55); pointer-events: none; transition: opacity .5s; }
+.pfs .pfs-lead.wait { opacity: 0; }
+.pfs .pfs-axo[data-hi] .pfs-lead { opacity: .3; }
+.pfs .pfs-axo[data-hi="column"] .pfs-lead[data-t="column"], .pfs .pfs-axo[data-hi="beam"] .pfs-lead[data-t="beam"], .pfs .pfs-axo[data-hi="slab"] .pfs-lead[data-t="slab"], .pfs .pfs-axo[data-hi="stair"] .pfs-lead[data-t="stair"], .pfs .pfs-axo[data-hi="stair"] .pfs-tag[data-t="stair"] { opacity: 1; }
+.pfs .gt-toc { columns: 1; }
+/* PFS tests and collages: a loose pile of prints */
+.pfs .pfs-pile { position: relative; width: 100%; height: calc(100vh - 150px); margin-top: 20px; }
+.pfs .pfs-print { position: absolute; padding: 0; border: 0; background: #fbfaf6; cursor: pointer; transform: translate(-50%, -50%) rotate(var(--r)); box-shadow: 0 1px 2px rgba(40,36,30,.18), 0 6px 18px rgba(40,36,30,.10); transition: transform .45s cubic-bezier(.2,.7,.2,1), box-shadow .3s, opacity .6s; }
+.pfs .pfs-print img { display: block; width: 100%; height: auto; }
+.pfs .pfs-print.wait { opacity: 0; }
+.pfs .pfs-print:hover { transform: translate(-50%, -50%) rotate(var(--r)) translateY(-4px); box-shadow: 0 2px 4px rgba(40,36,30,.2), 0 12px 26px rgba(40,36,30,.14); }
+.pfs .pfs-print.open { box-shadow: 0 4px 10px rgba(40,36,30,.22), 0 24px 50px rgba(40,36,30,.18); cursor: zoom-out; }
+.pfs .pfs-pile.has-open .pfs-print:not(.open) { opacity: .25; }
