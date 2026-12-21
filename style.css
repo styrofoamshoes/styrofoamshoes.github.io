@@ -715,3 +715,16 @@ body.mobile #reading-ui .bs-bar { left: 12px; right: 12px; width: auto; bottom: 
 .pfs .pfs-print:hover { transform: translate(-50%, -50%) rotate(var(--r)) translateY(-4px); box-shadow: 0 2px 4px rgba(40,36,30,.2), 0 12px 26px rgba(40,36,30,.14); }
 .pfs .pfs-print.open { box-shadow: 0 4px 10px rgba(40,36,30,.22), 0 24px 50px rgba(40,36,30,.18); cursor: zoom-out; }
 .pfs .pfs-pile.has-open .pfs-print:not(.open) { opacity: .25; }
+/* PFS rural code: one frame of four plots + a catalogue of sketched elements */
+.pfs .pfs-rural { display: flex; align-items: center; gap: 3vw; height: calc(100vh - 150px); margin-top: 20px; }
+.pfs .pfs-rframe { position: relative; height: min(100%, 46vw); aspect-ratio: 1; flex: 0 0 auto; }
+.pfs .pfs-rframe .lay.hit { pointer-events: all; }
+.pfs .pfs-rframe .lay.hit rect { pointer-events: all; }
+.pfs .pfs-cat { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.6vh 1.6vw; width: min(30vw, 46vh); }
+.pfs .pfs-card { position: relative; display: block; padding: 0; border: 0; background: none; cursor: pointer; text-align: left; }
+.pfs .pfs-card .tile { position: relative; display: block; width: 52%; aspect-ratio: 1; height: auto; }
+.pfs .pfs-card svg.tile + svg.tile { position: absolute; left: 0; top: 0; }
+.pfs .pfs-card .nm { position: absolute; left: 58%; top: 50%; transform: translateY(-50%); line-height: 1.1; }
+.pfs .pfs-card:hover .tile { filter: brightness(.94); }
+.pfs .pfs-card.used { opacity: .55; }
+@media (max-width: 899px) { .pfs .pfs-rural { flex-direction: column; height: auto; } .pfs .pfs-rframe { width: 100%; height: auto; } .pfs .pfs-cat { width: 100%; } }
