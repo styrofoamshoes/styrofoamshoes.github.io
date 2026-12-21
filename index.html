@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=1217x">
+<link rel="stylesheet" href="style.css?v=1221a">
 </head>
 <body>
   <canvas id="scene"></canvas>
@@ -30,19 +30,19 @@
 
   <!-- projects: one folder each. project.js = text, picture.js = hover picture,
        files.js = its downloads (made by site-src/tools/make-files.py), fetched in the background one project at a time -->
-  <script src="projects/bundle-space/project.js?v=1217x"></script>
-  <script src="projects/bundle-space/picture.js?v=1217x"></script>
-  <script src="projects/bundle-space/files.js?v=1217x"></script>
-  <script src="projects/golden-tooth/project.js?v=1217x"></script>
-  <script src="projects/golden-tooth/picture.js?v=1217x"></script>
-  <script src="projects/preserving-free-spaces/project.js?v=1217x"></script>
-  <script src="projects/preserving-free-spaces/picture.js?v=1217x"></script>
+  <script src="projects/bundle-space/project.js?v=1221a"></script>
+  <script src="projects/bundle-space/picture.js?v=1221a"></script>
+  <script src="projects/bundle-space/files.js?v=1221a"></script>
+  <script src="projects/golden-tooth/project.js?v=1221a"></script>
+  <script src="projects/golden-tooth/picture.js?v=1221a"></script>
+  <script src="projects/preserving-free-spaces/project.js?v=1221a"></script>
+  <script src="projects/preserving-free-spaces/picture.js?v=1221a"></script>
 
   <!-- switchboard: every idea from the 16 Dec pitch can be turned off by its number -->
-  <script src="features.js?v=1217x"></script>
+  <script src="features.js?v=1221a"></script>
   <!-- phone lock: on phones the site waits behind "under construction" until the password is typed.
        Soft gate only (static site, the check runs in the browser). To remove it, delete this block and
-       put back <script src="app.js?v=1217x"></script>. Password: LOCK_PW below. -->
+       put back <script src="app.js?v=1221a"></script>. Password: LOCK_PW below. -->
   <div id="lock" hidden>
     <div class="lock-box">
       <p class="lock-title">Mobile version is under construction.</p>
@@ -57,13 +57,13 @@
   <script>
   (function () {
     var LOCK_PW = 'chkh';
-    function loadApp() { var s = document.createElement('script'); s.src = 'app.js?v=1217x'; document.body.appendChild(s); }
+    function loadApp() { var s = document.createElement('script'); s.src = 'app.js?v=1221a'; document.body.appendChild(s); }
     var phone = matchMedia('(pointer: coarse)').matches || innerWidth < 760;
     var ok = false; try { ok = localStorage.getItem('mobile-unlocked') === '1'; } catch (e) {}
     if (!phone || ok) { loadApp(); return; }
     var lock = document.getElementById('lock'), pw = document.getElementById('lock-pw'), err = document.getElementById('lock-err');
     lock.hidden = false;
-    var ls = document.createElement('script'); ls.src = 'lock.js?v=1217x'; document.body.appendChild(ls);   // re-letters it in pencil
+    var ls = document.createElement('script'); ls.src = 'lock.js?v=1221a'; document.body.appendChild(ls);   // re-letters it in pencil
     document.getElementById('lock-form').addEventListener('submit', function (e) {
       e.preventDefault();
       if (pw.value.trim().toLowerCase() === LOCK_PW) {

@@ -646,3 +646,12 @@ body.mobile #reading-ui .bs-bar { left: 12px; right: 12px; width: auto; bottom: 
 .plock-rule { display: block; margin-top: -2px; }
 .plock-err { min-height: 1.6em; margin-top: 10px; }
 .plock-close { margin-top: 26px; padding: 4px 0; cursor: pointer; }
+/* 21 Dec: axo details laid out by script (one scale for same-scale drawings, lined up, breathing space, lettered callouts) */
+.deck .axo-dets { display: block; }
+.deck .axo-det { position: absolute; display: block; }
+.deck .axo-det img { display: block; max-width: none; max-height: none; }
+.deck .axo-det .det-labs { position: absolute; opacity: 0; transition: opacity .35s ease; }
+.deck .axo-det.on .det-labs { opacity: 1; }
+.deck .axo-det .det-labs .dl { transform: translateY(-50%); }
+.deck .axo-det .det-labs .dl.r { text-align: right; }
+.deck .axo-dets { width: 44vw; bottom: 92px; top: 26vh; }
