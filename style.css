@@ -732,3 +732,8 @@ body.mobile #reading-ui .bs-bar { left: 12px; right: 12px; width: auto; bottom: 
 @media (max-width: 899px) { .pfs .pfs-rural { flex-direction: column; height: auto; } .pfs .pfs-rframe { width: 100%; height: auto; } .pfs .pfs-cat { width: 100%; } }
 .pfs .pfs-card.used { opacity: 1; }
 .pfs .pfs-card.sel svg.tile:first-child { outline: 1.2px solid #b23a26; outline-offset: 3px; box-shadow: 0 0 0 6px #f0ede6, 0 0 0 7px #b23a26; }
+/* Erekle's drawn elements (scanned sketch sheets): they arrive softly */
+.pfs svg.hands image.hd { animation: pfs-hd-in .55s ease-out both; }
+@keyframes pfs-hd-in { from { opacity: 0; } to { opacity: 1; } }
+.pfs svg.hands image.hd.fill { animation-name: pfs-fill-in; }
+@keyframes pfs-fill-in { from { opacity: 0; } to { opacity: var(--o, .4); } }
