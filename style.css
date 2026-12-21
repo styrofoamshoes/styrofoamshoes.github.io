@@ -660,3 +660,39 @@ body.mobile #reading-ui .bs-bar { left: 12px; right: 12px; width: auto; bottom: 
 /* 21 Dec: the cover sketch a bit smaller (Erekle) */
 .deck .gt-pic.cover { width: 58vw; max-width: 100%; }
 .deck .gt-pic.cover img, body.gt-sub .deck .gt-pic.cover img { width: 100%; max-height: none; }
+/* ---------- Preserving Free Spaces as a story (Erekle 21 Dec): the Golden Tooth deck, one visual language:
+   grey pencil outside the frame, colour only inside, red only for notes ---------- */
+.pfs .lay { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.pfs .state { opacity: 0; transition: opacity .6s; }
+.pfs .state.on { opacity: 1; }
+.pfs .pfs-axo { position: relative; width: min(100%, calc((100vh - 190px) * 800 / 720)); aspect-ratio: 800 / 720; margin-top: 40px; }
+.pfs .pfs-axo .lay.column, .pfs .pfs-axo .lay.beam, .pfs .pfs-axo .lay.slab { transition: opacity .25s; }
+.pfs .pfs-axo[data-hi] .lay.column, .pfs .pfs-axo[data-hi] .lay.beam, .pfs .pfs-axo[data-hi] .lay.slab { opacity: .2; }
+.pfs .pfs-axo[data-hi="column"] .lay.column, .pfs .pfs-axo[data-hi="beam"] .lay.beam, .pfs .pfs-axo[data-hi="slab"] .lay.slab { opacity: 1; }
+.pfs .pfs-axo .hit path { fill: none; stroke: transparent; stroke-width: 16; pointer-events: stroke; }
+.pfs .pfs-axo .hit polygon { fill: transparent; pointer-events: fill; }
+.pfs .pfs-tags { position: absolute; inset: 0; pointer-events: none; }
+.pfs .pfs-tag { position: absolute; display: flex; align-items: center; transform: translateY(-50%); pointer-events: auto; transition: opacity .5s; white-space: nowrap; }
+.pfs .pfs-tag.wait { opacity: 0; }
+.pfs .pfs-tag .lead { display: block; width: 8vw; max-width: 120px; border-top: 1px dashed rgba(70,66,60,.55); margin: 0 10px 0 6px; }
+.pfs .pfs-tag .words { display: flex; flex-direction: column; gap: 2px; }
+.pfs .pfs-axo[data-hi] .pfs-tag { opacity: .3; }
+.pfs .pfs-axo[data-hi="column"] .pfs-tag[data-t="column"], .pfs .pfs-axo[data-hi="beam"] .pfs-tag[data-t="beam"], .pfs .pfs-axo[data-hi="slab"] .pfs-tag[data-t="slab"] { opacity: 1; }
+.pfs .pfs-ring { position: relative; width: min(100%, calc((100vh - 150px) * 800 / 560)); aspect-ratio: 800 / 560; }
+.pfs .pfs-over { position: absolute; inset: 0; pointer-events: none; }
+.pfs .gt-text .gt-pic { cursor: default; margin-top: 10px; }
+.pfs .gt-text .gt-pic.cow img { max-height: 24vh; max-width: 80%; }
+.pfs .gt-text .gt-pic.resident img { max-height: 17vh; max-width: 70%; }
+.pfs .pfs-quote { margin: 6px 0 0; }
+.pfs .pfs-row { display: flex; gap: 14px; align-items: center; justify-content: center; width: 100%; }
+.pfs .pfs-row .gt-pic { flex: 1 1 0; min-width: 0; }
+.pfs .pfs-row .gt-pic img, body.gt-sub .pfs .pfs-row .gt-pic img { width: 100%; max-height: calc(100vh - 160px); object-fit: contain; }
+.pfs .gt-pic { cursor: default; }
+.pfs .pfs-sq { position: absolute; inset: 0; }
+.pfs .pfs-sq .sq { position: absolute; transition: background-color .3s; }
+.pfs .pfs-sq.on .sq:not(.hi) { background-color: rgba(243,240,232,.62); }
+.pfs .pfs-sq .sq .w { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); padding: 4px 10px; background: rgba(243,240,232,.85); opacity: 0; transition: opacity .3s; line-height: 0; }
+.pfs .pfs-sq .sq.hi .w { opacity: 1; }
+.pfs .pfs-play { position: relative; width: 100%; height: calc(100vh - 120px); cursor: crosshair; }
+.pfs .pfs-count { margin-top: 14px; }
+@media (max-width: 899px) { .pfs .pfs-play { height: 70vh; } .pfs .pfs-axo, .pfs .pfs-ring { width: 100%; } .pfs .pfs-row { flex-wrap: wrap; } .pfs .pfs-row .gt-pic { flex: 1 1 45%; } }
