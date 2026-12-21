@@ -655,3 +655,5 @@ body.mobile #reading-ui .bs-bar { left: 12px; right: 12px; width: auto; bottom: 
 .deck .axo-det .det-labs .dl { transform: translateY(-50%); }
 .deck .axo-det .det-labs .dl.r { text-align: right; }
 .deck .axo-dets { width: 44vw; bottom: 92px; top: 26vh; }
+#hover-note { position: fixed; left: 0; top: 0; z-index: 30; pointer-events: none; opacity: 0; transform-origin: 0 0; transition: opacity .25s; }
+#hover-note svg { position: absolute; left: 0; top: 0; }
