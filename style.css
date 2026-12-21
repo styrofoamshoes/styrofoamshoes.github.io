@@ -657,3 +657,6 @@ body.mobile #reading-ui .bs-bar { left: 12px; right: 12px; width: auto; bottom: 
 .deck .axo-dets { width: 44vw; bottom: 92px; top: 26vh; }
 #hover-note { position: fixed; left: 0; top: 0; z-index: 30; pointer-events: none; opacity: 0; transform-origin: 0 0; transition: opacity .25s; }
 #hover-note svg { position: absolute; left: 0; top: 0; }
+/* 21 Dec: the cover sketch a bit smaller (Erekle) */
+.deck .gt-pic.cover { width: 58vw; max-width: 100%; }
+.deck .gt-pic.cover img, body.gt-sub .deck .gt-pic.cover img { width: 100%; max-height: none; }
