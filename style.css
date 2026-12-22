@@ -743,3 +743,6 @@ body.mobile #reading-ui .bs-bar { left: 12px; right: 12px; width: auto; bottom: 
 .pfs .gt-pic.persp { max-width: 50%; }   /* Erekle: the perspective collages are low-res, show them at half size */
 .pfs .gt-pic.sec { max-width: 70%; }
 .pfs .gt-pic.sec img { max-width: 100%; }
+/* the model never changes size between steps (step 1 has the project header, the others not): a resize made it jump */
+.pfs .pfs-stage, .pfs .pfs-stage.pfs-axo { position: fixed; left: calc(3vw + min(33vw, 580px) + 3vw); right: 3vw; top: 40px; bottom: 30px; inset: 40px 3vw 30px calc(3vw + min(33vw, 580px) + 3vw); }
+@media (max-width: 899px) { .pfs .pfs-stage, .pfs .pfs-stage.pfs-axo { position: relative; inset: auto; height: 70vh; } }
