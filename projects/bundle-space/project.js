@@ -10,6 +10,7 @@
   credits: 'mentor: Jesse Vogler',
   description: 'Public buildings as bundles of infrastructure: Sakanela Street library, Tbilisi.',
   position: [6, -8],               // where the cross sits on the paper (x, depth)
+  picture: true,                    // has a hover picture (picture.js)
   pdf: 'projects/bundle-space/Bundle-Space_Erekle-Chkhikvadze.pdf',
   ready: true,                      // has its own scene (the PDF / Interactive booklets)
 });

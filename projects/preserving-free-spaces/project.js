@@ -10,6 +10,7 @@
   description: 'The skeleton that eats the city, turned into a wall that keeps a piece of it free.',
   symbol: 'project-2',             // the frame in a frame
   position: [-14, 4],
+  picture: true,                    // has a hover picture (picture.js)
   pdf: '',
   sheet: true,                      // its page: src/pages/preserving-free-spaces.js
   ready: true,

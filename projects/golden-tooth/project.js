@@ -11,6 +11,7 @@
   description: 'A cultural hub that carves a new path down Sakanela hill to the river.',
   symbol: 'project-3',             // the winding line (ramps down the hill)
   position: [22, 14],
+  picture: true,                    // has a hover picture (picture.js)
   pdf: 'projects/golden-tooth/Golden-Tooth_Erekle-Chkhikvadze.pdf',
   sheet: true,                      // its page: src/pages/golden-tooth.js
   ready: true,
