@@ -24,9 +24,17 @@ button:focus-visible{outline:2px solid #be4632;outline-offset:2px}button:disable
 #tools{position:absolute;left:26px;top:0;height:46px;display:flex;gap:26px}#tools[hidden]{display:none}
 #more,#tools{transition:opacity .6s}#more.wait,#tools.wait{opacity:0;visibility:hidden}
 @media(max-width:1180px){#tools{position:static;width:100%;justify-content:center}}
+#intro{position:fixed;inset:0;z-index:10;background:#f3f0e8;display:grid;grid-template-columns:44vw 34vw;gap:7vw;align-items:center;justify-content:center;overflow:auto}#intro[hidden]{display:none}body.intro #road,body.intro main,body.intro footer{visibility:hidden}
+#intro h1,#intro p{margin:0}#intro svg{display:block}#intro h1{margin-bottom:4.5vh;opacity:.75}#intro .small{margin-top:3vh;opacity:.8}
+#intro .start{margin-top:6vh;padding:12px 20px;border:0;background:none;cursor:pointer;border-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 60'%3E%3Cpath d='M3 5C60 2 140 6 197 3M196 1C198 20 194 40 197 58M199 56C140 58 60 54 2 57M4 59C2 40 6 20 3 2' fill='none' stroke='%23b8412c' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") 8 / 8px stretch}
+#intro ol{list-style:none;margin:0;padding:0}#intro li{border-bottom:0}#intro li button{width:100%;min-height:64px;padding:2.6vh 8px;border:0;background:none;cursor:pointer;display:flex;align-items:center;gap:26px;text-align:left;opacity:.72;transition:opacity .2s,translate .2s}#intro li button:hover,#intro li button:focus-visible{opacity:1;translate:8px 0}#intro li button>svg{flex:none}
+#intro .name{flex:1}#intro .name span{display:block}#intro .what{margin-top:2px;opacity:.75}#intro .num{opacity:.7}
+#intro.play .start,#intro.play ol{animation:pin .7s var(--late) both}
+@media(max-width:759px){#intro{display:flex;flex-direction:column;align-items:stretch;justify-content:safe center;gap:4vh;padding:56px 24px 24px}#intro h1{margin-bottom:2.5vh}#intro .small{margin-top:1.5vh}#intro .start{margin-top:3vh}#intro li button{padding:1.2vh 0;gap:16px}}
 </style></head><body>
+<section id="intro" aria-label="the opening page" hidden></section>
 <nav id="road" aria-label="parts of the story"></nav>
 <main id="stage"><svg id="words" aria-hidden="true"></svg><div id="pics"></div><div id="tag"></div><button id="lift" type="button" hidden></button></main>
 <footer><div id="tools" hidden></div><button class="b" id="back"></button><span id="n" role="status"></span><button class="b" id="next"></button><div id="more"></div></footer>
-<script src="ink.js?v=1229d"></script><script src="app.js?v=1229d"></script>
+<script src="ink.js?v=1230a"></script><script src="app.js?v=1230a"></script>
 </body></html>
