@@ -15,7 +15,7 @@
    30 lighter on phones, rests when idle     31 bigger taps, marks spread on phones
    33 "list" view                            35 "?" replays the welcome       36 calm mode (less motion)
    37 page tally + clickable contents
-   38 one story: Bundle Space + the hill + Golden Tooth circled on the map, opening the same story (28 Dec)
+   38 one story: Bundle Space + the hill + Golden Tooth as one mark on the map, the diploma project (29 Dec)
    (06, 08, 09, 10, 11, 26, 32 are content: the new marks, notes, booklet, page, folders, link preview.)
    ================================================================== */
 window.SITE_OFF = [];

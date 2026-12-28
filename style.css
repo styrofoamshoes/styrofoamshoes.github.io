@@ -650,4 +650,4 @@ body.story-on #story { opacity: 1; pointer-events: auto; }
 #story.wait iframe { opacity: 0; } #story iframe { transition: opacity .4s; }
 body.in-story #back { z-index: 12; top: 5px; }
 body.in-story #project-label, body.in-story #save-pdf, body.in-story .brand, body.in-story #legend { display: none !important; }
-#hill-hit { position: fixed; z-index: 7; padding: 0; outline: none; } #hill-hit:focus-visible { outline: 2px solid var(--red); }
+.marker.two .hit.sym { left: calc(var(--r, 18px) * -6.8); width: calc(var(--r, 18px) * 6.9); }

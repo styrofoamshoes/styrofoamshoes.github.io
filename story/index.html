@@ -15,15 +15,17 @@ button.b:hover{opacity:1}button.b svg,#n svg{display:block}#n{min-width:92px;dis
 button:focus-visible{outline:2px solid #be4632;outline-offset:2px}button:disabled{opacity:.25}
 #more{position:absolute;right:26px;top:0;height:46px;display:flex;gap:26px}
 @media(max-width:1180px){footer{flex-wrap:wrap;gap:0 14px}#more{position:static;width:100%;justify-content:center}}
-#you,#tag{position:absolute;left:0;top:0;pointer-events:none;opacity:0;transition:opacity .25s}#you.on,#tag.on{opacity:1}#tag{background:#f3f0e8;padding:3px 6px}
-#pics{position:absolute;inset:0;pointer-events:none}.pin{position:absolute;width:44px;height:44px;margin:-22px;padding:10px;border:0;background:none;cursor:pointer;pointer-events:auto;animation:pin .5s 2.4s both}@keyframes pin{from{opacity:0}}.pin>svg{display:block;width:24px;height:24px}
-.pin figure{position:absolute;left:46px;top:var(--dy,-120px);margin:0;padding:8px 8px 4px;background:#faf8f3;box-shadow:0 1px 2px rgba(60,50,40,.2);opacity:0;visibility:hidden;transition:opacity .25s;pointer-events:none;transform:rotate(-.8deg)}.pin figure.l{left:auto;right:46px;transform:rotate(.7deg)}
-.pin img{display:block;max-width:min(440px,42vw);max-height:min(380px,52vh)}.pin figcaption{padding:8px 2px 2px}.pin:hover,.pin:focus-visible,.pin.open{z-index:5}.pin:hover figure,.pin:focus-visible figure,.pin.open figure{opacity:1;visibility:visible}
+#tag{position:absolute;left:0;top:0;pointer-events:none;opacity:0;transition:opacity .25s}#tag.on{opacity:1}#tag{background:#f3f0e8;padding:3px 6px}
+#pics{position:absolute;inset:0;pointer-events:none}
+.pin{position:absolute;transform:translate(-50%,-50%) rotate(var(--tilt));padding:7px 7px 5px;border:0;background:#faf8f3;box-shadow:0 1px 3px rgba(60,50,40,.28);cursor:pointer;pointer-events:auto;animation:pin .5s both;transition:scale .25s;transform-origin:var(--ox) var(--oy)}@keyframes pin{from{opacity:0}}
+.pin img{display:block;width:100%;height:auto}.pin span{display:block;padding:5px 0 0;overflow:hidden}.pin span svg{display:block;max-width:100%;height:auto}
+.pin:hover,.pin:focus-visible,.pin.open{z-index:5;scale:1.9}
+#lift{position:absolute;left:26px;bottom:18px;padding:12px 18px;border:0;background:#f3f0e8;cursor:pointer;border-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 60'%3E%3Cpath d='M3 5C60 2 140 6 197 3M196 1C198 20 194 40 197 58M199 56C140 58 60 54 2 57M4 59C2 40 6 20 3 2' fill='none' stroke='%23b8412c' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") 8 / 8px stretch}#lift[hidden]{display:none}#lift svg{display:block}@media(max-width:699px){#lift{top:10px;bottom:auto}}
 #tools{position:absolute;left:26px;top:0;height:46px;display:flex;gap:26px}#tools[hidden]{display:none}
 @media(max-width:1180px){#tools{position:static;width:100%;justify-content:center}}
 </style></head><body>
 <nav id="road" aria-label="parts of the story"></nav>
-<main id="stage"><svg id="words" aria-hidden="true"></svg><div id="you"></div><div id="pics"></div><div id="tag"></div></main>
+<main id="stage"><svg id="words" aria-hidden="true"></svg><div id="pics"></div><div id="tag"></div><button id="lift" type="button" hidden></button></main>
 <footer><div id="tools" hidden></div><button class="b" id="back"></button><span id="n" role="status"></span><button class="b" id="next"></button><div id="more"></div></footer>
-<script src="ink.js?v=1228d"></script><script src="app.js?v=1228d"></script>
+<script src="ink.js?v=1229a"></script><script src="app.js?v=1229a"></script>
 </body></html>
