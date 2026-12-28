@@ -7,8 +7,8 @@ body{margin:0;background:#f3f0e8;color:#33302e;height:100vh;height:100dvh;displa
 #stage{flex:1;min-height:0;position:relative;cursor:pointer;overflow:hidden}#stage.turn{cursor:grab;touch-action:pan-y}
 #stage canvas{position:absolute;inset:0;display:block}#words{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 svg path{fill:none;stroke-linecap:round;stroke-linejoin:round}#words .halo{stroke:#f3f0e8;stroke-opacity:.88}
-#road{position:relative;flex:none;margin:12px auto 2px;width:min(280px,50vw)}#road svg{display:block;width:100%}
-#road button{position:absolute;top:0;height:100%;border:0;background:none;cursor:pointer;padding:0}
+#road{position:relative;flex:none;margin:9px auto 0;padding-bottom:21px;width:min(300px,72vw)}#road>svg{display:block;width:88%;margin:0 auto}
+#road button{position:absolute;top:0;height:100%;min-height:44px;border:0;background:none;cursor:pointer;padding:0;display:flex;align-items:flex-end;justify-content:center;opacity:.5;transition:opacity .2s}#road button:hover,#road button.on{opacity:1}
 footer{position:relative;display:flex;gap:26px;align-items:center;justify-content:center;padding:0 16px 10px;min-height:56px}
 button.b{background:none;border:0;min-height:44px;min-width:44px;padding:0 6px;cursor:pointer;opacity:.8;transition:opacity .2s;display:flex;align-items:center}
 button.b:hover{opacity:1}button.b svg,#n svg{display:block}#n{min-width:92px;display:flex;justify-content:center;opacity:.65}
@@ -27,5 +27,5 @@ button:focus-visible{outline:2px solid #be4632;outline-offset:2px}button:disable
 <nav id="road" aria-label="parts of the story"></nav>
 <main id="stage"><svg id="words" aria-hidden="true"></svg><div id="pics"></div><div id="tag"></div><button id="lift" type="button" hidden></button></main>
 <footer><div id="tools" hidden></div><button class="b" id="back"></button><span id="n" role="status"></span><button class="b" id="next"></button><div id="more"></div></footer>
-<script src="ink.js?v=1229a"></script><script src="app.js?v=1229a"></script>
+<script src="ink.js?v=1229b"></script><script src="app.js?v=1229b"></script>
 </body></html>
