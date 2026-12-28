@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Preserving Free Spaces · Erekle Chkhikvadze</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<style>
+:root{color-scheme:light}*{box-sizing:border-box}
+body{margin:0;background:#f3f0e8;color:#33302e;height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+#stage{flex:1;min-height:0;position:relative;cursor:pointer;overflow:hidden}#stage.turn{cursor:grab;touch-action:pan-y}
+#stage canvas{position:absolute;inset:0;display:block}#words{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+svg path{fill:none;stroke-linecap:round;stroke-linejoin:round}#words .halo{stroke:#f3f0e8;stroke-opacity:.88}
+#road{position:relative;flex:none;margin:12px auto 2px;width:min(280px,50vw)}#road svg{display:block;width:100%}
+#road button{position:absolute;top:0;height:100%;border:0;background:none;cursor:pointer;padding:0}
+footer{position:relative;display:flex;gap:26px;align-items:center;justify-content:center;padding:0 16px 10px;min-height:56px}
+button.b{background:none;border:0;min-height:44px;min-width:44px;padding:0 6px;cursor:pointer;opacity:.8;transition:opacity .2s;display:flex;align-items:center}
+button.b:hover{opacity:1}button.b svg,#n svg{display:block}#n{min-width:92px;display:flex;justify-content:center;opacity:.65}
+button:focus-visible{outline:2px solid #be4632;outline-offset:2px}button:disabled{opacity:.25}
+#more{position:absolute;right:26px;top:0;height:46px;display:flex;gap:26px}
+@media(max-width:1180px){footer{flex-wrap:wrap;gap:0 14px}#more{position:static;width:100%;justify-content:center}}
+#you,#tag{position:absolute;left:0;top:0;pointer-events:none;opacity:0;transition:opacity .25s}#you.on,#tag.on{opacity:1}#tag{background:#f3f0e8;padding:3px 6px}
+#pics{position:absolute;inset:0;pointer-events:none}.pin{position:absolute;width:44px;height:44px;margin:-22px;padding:10px;border:0;background:none;cursor:pointer;pointer-events:auto;animation:pin .5s 2.4s both}@keyframes pin{from{opacity:0}}.pin>svg{display:block;width:24px;height:24px}
+.pin figure{position:absolute;left:46px;top:var(--dy,-120px);margin:0;padding:8px 8px 4px;background:#faf8f3;box-shadow:0 1px 2px rgba(60,50,40,.2);opacity:0;visibility:hidden;transition:opacity .25s;pointer-events:none;transform:rotate(-.8deg)}.pin figure.l{left:auto;right:46px;transform:rotate(.7deg)}
+.pin img{display:block;max-width:min(440px,42vw);max-height:min(380px,52vh)}.pin figcaption{padding:8px 2px 2px}.pin:hover,.pin:focus-visible,.pin.open{z-index:5}.pin:hover figure,.pin:focus-visible figure,.pin.open figure{opacity:1;visibility:visible}
+#tools{position:absolute;left:26px;top:0;height:46px;display:flex;gap:26px}#tools[hidden]{display:none}
+@media(max-width:1180px){#tools{position:static;width:100%;justify-content:center}}
+</style></head><body>
+<nav id="road" aria-label="parts of the story"></nav>
+<main id="stage"><svg id="words" aria-hidden="true"></svg></main>
+<footer><div id="tools" hidden></div><button class="b" id="back"></button><span id="n" role="status"></span><button class="b" id="next"></button><div id="more"></div></footer>
+<script src="ink.js?v=1228e"></script><script src="app.js?v=1228e"></script>
+</body></html>
