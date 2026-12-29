@@ -38,12 +38,13 @@ button:focus-visible{outline:2px solid #be4632;outline-offset:2px}button:disable
 #sheet:not(.in) .item:hover span{opacity:1}#sheet:not(.in) .item:hover img,#sheet:not(.in) .item:focus-visible img{translate:0 -3px}
 #sheet.in .item:not(.on){visibility:hidden}#sheet.in .item span{visibility:hidden}#sheet.in .item{cursor:zoom-out}
 #sheet .tip{position:absolute;right:26px;top:10px;pointer-events:none;background:#f3f0e8;padding:2px 6px}#sheet:not(.in) .tip{display:none}
+#sheet img.darker{filter:url(#darker)}   /* pale prints: greys darker, white stays white */
 #sheet .note{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none}#sheet .out{position:absolute;left:26px;top:8px;padding:8px 14px;border:0;background:#f3f0e8;cursor:pointer;border-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 60'%3E%3Cpath d='M3 5C60 2 140 6 197 3M196 1C198 20 194 40 197 58M199 56C140 58 60 54 2 57M4 59C2 40 6 20 3 2' fill='none' stroke='%23b8412c' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") 8 / 8px stretch}#sheet .out[hidden]{display:none}
 @media(max-width:699px){#sheet .out{left:14px;top:auto;bottom:10px}#sheet .tip{right:auto;left:14px}}
 </style></head><body>
 <section id="intro" aria-label="the opening page" hidden></section>
 <nav id="road" aria-label="parts of the story"></nav>
-<main id="stage"><svg id="words" aria-hidden="true"></svg><div id="pics"></div><div id="tag"></div><div id="sheet" hidden></div><button id="lift" type="button" hidden></button></main>
+<main id="stage"><svg id="words" aria-hidden="true"></svg><div id="pics"></div><div id="tag"></div><div id="sheet" hidden></div><svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="darker" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%"><feComponentTransfer><feFuncR type="gamma" exponent="2.3"/><feFuncG type="gamma" exponent="2.3"/><feFuncB type="gamma" exponent="2.3"/></feComponentTransfer></filter></svg><button id="lift" type="button" hidden></button></main>
 <footer><div id="tools" hidden></div><button class="b" id="back"></button><span id="n" role="status"></span><button class="b" id="next"></button><div id="more"></div></footer>
-<script src="ink.js?v=1232a"></script><script src="app.js?v=1232a"></script>
+<script src="ink.js?v=1232b"></script><script src="app.js?v=1232b"></script>
 </body></html>
