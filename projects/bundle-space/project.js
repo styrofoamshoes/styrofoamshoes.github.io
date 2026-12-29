@@ -2,6 +2,7 @@
    The hover picture is picture.js (made from an image with site-src/tools/make-picture.py). */
 (window.PORTFOLIO_PROJECTS = window.PORTFOLIO_PROJECTS || []).push({
   id: 'bundle-space',
+  address: 'diplomaproject',   // its own address: styrofoamshoes.github.io/diplomaproject
   title: 'Bundle Space',
   kind: 'Bachelor thesis',
   year: '2024',

@@ -1,6 +1,7 @@
 /* Golden Tooth Cultural Landscape: what the map and its page show. Edit the text freely. */
 (window.PORTFOLIO_PROJECTS = window.PORTFOLIO_PROJECTS || []).push({
   id: 'golden-tooth',
+  address: 'diplomaproject',   // shared with Bundle Space: one story
   title: 'Golden Tooth',
   fullTitle: 'Golden Tooth Cultural Landscape',
   kind: 'Bachelor project',

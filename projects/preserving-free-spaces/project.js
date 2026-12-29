@@ -1,6 +1,7 @@
 /* Preserving Free Spaces (Shavi Karkasi studio): what the map and its page show. Edit the text freely. */
 (window.PORTFOLIO_PROJECTS = window.PORTFOLIO_PROJECTS || []).push({
   id: 'preserving-free-spaces',
+  address: 'preservingfreespaces',   // its own address: styrofoamshoes.github.io/preservingfreespaces
   title: 'Preserving Free Spaces',
   kind: 'Shavi Karkasi studio',
   year: '2020',

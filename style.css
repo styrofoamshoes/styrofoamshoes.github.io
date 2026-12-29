@@ -108,8 +108,6 @@ body.mobile #save-pdf { top: 26px; right: 20px; }
 body.mobile.reading #save-pdf { opacity: .45; }
 body.mobile #reading-ui button { padding: 14px 10px; opacity: .35; }
 body.mobile #reading-ui .prev { left: 2px; } body.mobile #reading-ui .next { right: 2px; }
-#load-note { position: fixed; left: 50%; bottom: 34px; transform: translateX(-50%); z-index: 20; opacity: 0; transition: opacity .4s; pointer-events: none; }
-#load-note.show { opacity: 1; }
 
 /* ================= 16 Dec 2026 pitch (switch ideas off in features.js) ================= */
 .vh { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; margin: -1px; padding: 0; border: 0; }
@@ -651,3 +649,16 @@ body.story-on #story { opacity: 1; pointer-events: auto; }
 body.in-story #back { z-index: 12; top: 5px; }
 body.in-story #project-label, body.in-story #save-pdf, body.in-story .brand, body.in-story #legend { display: none !important; }
 .marker.two .hit.sym { left: calc(var(--r, 18px) * -6.8); width: calc(var(--r, 18px) * 6.9); }
+
+/* the waiting page: a blank sheet to sketch on while a slow project arrives (loading-page.js) */
+#waiting { position: fixed; inset: 0; z-index: 31; background: var(--paper); opacity: 0; transition: opacity .4s ease; }
+#waiting.on { opacity: 1; }
+#waiting:not(.on) { pointer-events: none; }
+#waiting canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; }
+#waiting .say { position: absolute; left: 0; right: 0; top: 24vh; display: flex; flex-direction: column; align-items: center; gap: 12px; pointer-events: none; }
+#waiting .say svg { display: block; }
+#waiting .big { display: flex; align-items: flex-end; gap: 4px; }
+#waiting .count { min-height: 20px; }
+#waiting button { pointer-events: auto; padding: 10px 14px; min-height: 44px; }
+body.waiting #back { z-index: 32; opacity: 1 !important; pointer-events: auto; }
+body.waiting #next-project, body.waiting #project-label, body.waiting #save-pdf { opacity: 0 !important; pointer-events: none !important; }
