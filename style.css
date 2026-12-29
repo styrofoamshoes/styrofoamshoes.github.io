@@ -381,7 +381,7 @@ body.gt-sub .deck .axo2 { height: calc(100vh - 76px); }
 /* whatever switches a drawing sits in a pencilled box; the one that is on gets a red, doubled box */
 .deck .gt-tabs { gap: 8px 10px; }
 .deck .gt-tabs .skb, .deck .level-list .skb { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 40' preserveAspectRatio='none'%3E%3Cpath d='M2 3.5 L97.5 2.2 L98.4 37.6 L1.4 38.3 Z' fill='none' stroke='%236d685f' stroke-opacity='.55' stroke-width='1.1' vector-effect='non-scaling-stroke' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat; padding: 3px 12px; min-height: 32px; opacity: .6; }
-.deck .gt-tabs .skb.sel, .deck .level-list .skb.sel { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 40' preserveAspectRatio='none'%3E%3Cpath d='M1.5 3 L98 1.6 L98.8 38.2 L0.9 38.8 Z' fill='none' stroke='%23be4632' stroke-width='2.2' vector-effect='non-scaling-stroke' stroke-linejoin='round'/%3E%3Cpath d='M3 4.8 L96.6 3.4 L97.2 36.4 L2.4 37.3 Z' fill='none' stroke='%23be4632' stroke-opacity='.45' stroke-width='1.1' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center / 100% 100% no-repeat; opacity: 1; }
+.deck .gt-tabs .skb.sel, .deck .level-list .skb.sel { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 40' preserveAspectRatio='none'%3E%3Cpath d='M1.5 3 L98 1.6 L98.8 38.2 L0.9 38.8 Z' fill='none' stroke='%2333302e' stroke-width='2.2' vector-effect='non-scaling-stroke' stroke-linejoin='round'/%3E%3Cpath d='M3 4.8 L96.6 3.4 L97.2 36.4 L2.4 37.3 Z' fill='none' stroke='%2333302e' stroke-opacity='.45' stroke-width='1.1' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center / 100% 100% no-repeat; opacity: 1; }
 .deck .level-list { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
 .deck .level-list .skb { min-height: 30px; }
 /* axo: the box is exactly the drawing, so the material layers sit on their lines */
@@ -430,7 +430,9 @@ body.gt-sub .deck .gt-pic.axo2 img.base { height: calc(100vh - 70px); }
 @media (min-width: 900px) { body.gt-sub .deck[data-step="details"] .gt-draw { bottom: 74px; } }
 /* ---------- Golden Tooth round 5 (Erekle 17 Dec) ---------- */
 .deck .gt-tabs .skb, .deck .level-list .skb { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 40' preserveAspectRatio='none'%3E%3Cpath d='M0.5 3.6 C 30 2.4, 66 4.2, 99 2.6 M98.2 1 C 98.8 14, 97.6 27, 98.6 39.4 M99.4 38 C 66 39, 34 37.2, 1.4 38.6 M1.8 39.6 C 0.9 26, 2.2 13, 1.6 1.8' fill='none' stroke='%236d685f' stroke-opacity='.55' stroke-width='1.1' vector-effect='non-scaling-stroke' stroke-linecap='round'/%3E%3C/svg%3E"); }
-.deck .gt-tabs .skb.sel, .deck .level-list .skb.sel { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 40' preserveAspectRatio='none'%3E%3Cpath d='M-1 4.2 C 20 2.6, 55 3.8, 99.5 1.9 M97.6 -0.8 C 98.4 12, 97.2 26, 98.9 40.6 M100.5 37.2 C 70 38.6, 35 36.9, 0.8 38.5 M2.4 40.4 C 1.2 28, 2.6 14, 1.1 1.2' fill='none' stroke='%23be4632' stroke-width='1.9' stroke-opacity='.9' vector-effect='non-scaling-stroke' stroke-linecap='round'/%3E%3Cpath d='M3 2.8 C 30 4.6, 70 2.4, 97 4.4 M96 3 C 96.8 17, 95.6 30, 96.9 38.2 M97.5 36 C 64 37.4, 30 35.4, 3.2 36.8 M3.6 38.6 C 4.2 25, 3 12, 4.4 2.2' fill='none' stroke='%23be4632' stroke-opacity='.45' stroke-width='1' vector-effect='non-scaling-stroke' stroke-linecap='round'/%3E%3C/svg%3E"); }
+.deck .gt-tabs .skb.sel, .deck .level-list .skb.sel { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 40' preserveAspectRatio='none'%3E%3Cpath d='M-1 4.2 C 20 2.6, 55 3.8, 99.5 1.9 M97.6 -0.8 C 98.4 12, 97.2 26, 98.9 40.6 M100.5 37.2 C 70 38.6, 35 36.9, 0.8 38.5 M2.4 40.4 C 1.2 28, 2.6 14, 1.1 1.2' fill='none' stroke='%2333302e' stroke-width='1.9' stroke-opacity='.9' vector-effect='non-scaling-stroke' stroke-linecap='round'/%3E%3Cpath d='M3 2.8 C 30 4.6, 70 2.4, 97 4.4 M96 3 C 96.8 17, 95.6 30, 96.9 38.2 M97.5 36 C 64 37.4, 30 35.4, 3.2 36.8 M3.6 38.6 C 4.2 25, 3 12, 4.4 2.2' fill='none' stroke='%2333302e' stroke-opacity='.45' stroke-width='1' vector-effect='non-scaling-stroke' stroke-linecap='round'/%3E%3C/svg%3E"); }
+/* 29 Dec (Erekle): no red outline round the chosen level or picture: the same pencil box, darker, and the others step back */
+.deck .gt-tabs .skb, .deck .level-list .skb { opacity: .55; } .deck .gt-tabs .skb:hover, .deck .level-list .skb:hover, .deck .gt-tabs .skb.sel, .deck .level-list .skb.sel { opacity: 1; }
 .deck .mass-c img { height: auto; aspect-ratio: auto; }
 @media (min-width: 900px) {
   .deck .gt-text, body.gt-deck.gt-sub .deck .gt-text { top: 84px; }   /* the title sits at the same height on every step */
@@ -645,6 +647,7 @@ body.mobile #reading-ui .bs-bar { left: 12px; right: 12px; width: auto; bottom: 
 #story { position: fixed; inset: 0; z-index: 9; background: var(--paper); opacity: 0; pointer-events: none; transition: opacity .5s ease; }
 body.story-on #story { opacity: 1; pointer-events: auto; }
 #story iframe { display: block; width: 100%; height: 100%; border: 0; }
+#story.parked { display: none; }
 #story.wait iframe { opacity: 0; } #story iframe { transition: opacity .4s; }
 body.in-story #back { z-index: 12; top: 5px; }
 body.in-story #project-label, body.in-story #save-pdf, body.in-story .brand, body.in-story #legend { display: none !important; }

@@ -13,7 +13,7 @@
   symbol: 'project-3',             // the winding line (ramps down the hill)
   position: [22, 14],
   picture: true,                    // has a hover picture (picture.js)
-  pdf: 'projects/golden-tooth/Golden-Tooth_Erekle-Chkhikvadze.pdf',
+  pdf: 'projects/bundle-space/Bundle-Space_Erekle-Chkhikvadze.pdf',   // the thesis; the Golden Tooth booklet is not offered any more (Erekle, 29 Dec)
   sheet: true,                      // its page: src/pages/golden-tooth.js
   ready: true,
 });
